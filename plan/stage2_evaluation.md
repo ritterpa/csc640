@@ -38,7 +38,7 @@ This version contains the **SOLID review** of the Stage 2 (Laravel) code. The gr
 
 <!-- _class: tiny -->
 
-## SOLID Review: Fixed
+## SOLID Review: Fixed (1 of 2)
 
 | # | Principle | Problem | Fix | Commit |
 |---:|---|---|---|---|
@@ -48,6 +48,15 @@ This version contains the **SOLID review** of the Stage 2 (Laravel) code. The gr
 | 4 | SRP | Run statuses and log levels were constants in `ApiInput` | `RunStatus` and `LogLevel` enums | `02da3e2` |
 | 5 | SRP | JSON encoding was repeated in two places | `Format::jsonText()` | `2e466ad` |
 | 6 | OCP | Adding a status meant editing three places | Counts built from `RunStatus::cases()`; `Script::withRunCounts()` | `54792f9` |
+
+---
+
+<!-- _class: tiny -->
+
+## SOLID Review: Fixed (2 of 2)
+
+| # | Principle | Problem | Fix | Commit |
+|---:|---|---|---|---|
 | 7 | OCP | The from/to date filter was copied three times | `FiltersByDateRange` trait: `->withinDates()` | `60a868a` |
 | 12 | DIP | `AuthController` called static `JwtTokens` and the `Hash` facade | `JwtTokens` instance from the container; `Hasher` injected | `e16168c` |
 | 13 | DIP | Code read the system clock directly | `CarbonImmutable::now()`, which tests can freeze | `65195a6` |
