@@ -322,6 +322,20 @@ Claude Code did the following in Stage 2:
   - injecting `JwtTokens` and the password hasher into `AuthController`.
 - A second SOLID review, and the two fixes I chose from it: `ExecutionSummary` (the report's calculations, moved out of `ReportController`) and the `DateRange` value object.
 - Finding and fixing a bug in both stages, where an empty JSON object `{}` was stored and returned as `[]`, and adding acceptance test E08-S2 for it (73 → 74 tests).
-- Drafting the SOLID review in `plan/stage2_evaluation.md`.
+- Moving both Docker images to PHP 8.5, matching the setup without Docker.
+- Checking the repository against the HW4 Part 3 requirements and listing what was still missing.
+- Updating the plan and contract documents: the actual dates and plan changes for Milestones 2 and 3 in `plan/HW4_plan_stage2.md`, and the run instructions and the appendix copy of `acceptance.sh` in `plan/acceptance.md`.
+- Writing the README's Stage 2 sections:
+  - the setup instructions for `run.sh` and for Docker;
+  - the repository layout;
+  - the ASE 230 module 2 and 3 references (Claude Code read the slides to find the file and page for each part).
+- Building the Hugo tutorial site in `presentation/site/`:
+  - setting up the Hextra theme;
+  - writing the pages, adapted from the Stage 1 tutorial;
+  - scripts that re-ran every example request against Stage 2 and generated the 13 endpoint pages from the responses;
+  - updating the GitHub Actions workflow that publishes the site.
+- Drafting `presentation/comparison.md`.
+- Drafting `plan/stage2_evaluation.md`: the SOLID review, and the graded sections with their evidence.
+- Drafting updates to my Canvas project and progress pages.
 
 I reviewed all AI-generated material and am responsible for it, and I can explain how the code and tests work.
