@@ -11,14 +11,15 @@ The project is built in two stages that pass the same acceptance tests:
 | Stage | Technology | Status |
 |---|---|---|
 | Stage 1 | Raw PHP + MySQL, served through NGINX | Complete: [stage1](https://github.com/ritterpa/csc640/tree/stage1) |
-| Stage 2 | Laravel, automation scripts, Docker, Hugo, GitHub Actions | Planned, due with HW4 Part 3 |
+| Stage 2 | Laravel, automation scripts, Docker, Hugo, GitHub Actions | All 13 endpoints in [code/stage2](code/stage2), passing 74 of 74 through `run.sh` and in Docker; documentation in progress, due with HW4 Part 3 (Dec 10) |
 
 **Submitted version (Stage 1):** tag [stage1](https://github.com/ritterpa/csc640/tree/stage1). To review exactly that version, run `git checkout stage1` after cloning.
 
 ## Project Documents
 
 - [Acceptance tests](plan/acceptance.md): 74 executable tests for all 13 APIs, the seed data, and the test results.
-- [Stage 1 plan](plan/HW4_plan_stage1.md): milestones with planned and actual dates.
+- [Stage 1 plan](plan/HW4_plan_stage1.md) and [Stage 2 plan](plan/HW4_plan_stage2.md): milestones with planned and actual dates.
+- [Stage 1 evaluation](plan/stage1_evaluation.md) and [Stage 2 evaluation](plan/stage2_evaluation.md) (in progress; has the SOLID review of the Laravel code).
 - [Stage 1 tutorial](presentation/stage1-tutorial.md) ([PDF](presentation/stage1-tutorial.pdf)): Marp slides explaining every endpoint's method, path, inputs, outputs, and authentication, with real success and failure examples.
 - [Saved test results](code/results/): output of each acceptance test run, including the milestone re-runs.
 - [Database schema](code/database/Deploy-InfraLogging.mysql.sql): tables, indexes, stored procedures, and the API login table.
@@ -55,10 +56,16 @@ code/
   nginx/          setup-nginx.sh config script
   stage1/         Raw PHP API (Stage 1)
   stage2/         Laravel API (Stage 2)
+    run.sh        builds, configures, and starts it on port 8181
+    src/          the project's own Laravel files, copied over a fresh Laravel project
+  docker/         setup.sh, test.sh, the Stage 1 and Stage 2 images, MySQL account setup
   tests/          acceptance.sh, seed.sql
   results/        Saved test-run output
 plan/             acceptance.md, stage plans, stage evaluations
-presentation/     Stage 1 tutorial (Marp source and PDF)
+presentation/     Stage 1 tutorial (Marp source and PDF); Hugo site source (Stage 2)
+docker-compose.yml  MySQL, Stage 1, and Stage 2 as one Docker Compose stack
+CLAUDE.md         instructions for the Claude Code agent (see AI Assistance)
+.github/workflows/  hugo.yml: builds and publishes the documentation site
 ```
 
 ## Setup (Stage 1)
@@ -109,6 +116,87 @@ presentation/     Stage 1 tutorial (Marp source and PDF)
 
  7. Open the site in a browser at http://localhost:8180/
 
+## Setup (Stage 2: Laravel with run.sh)
+
+`code/stage2/run.sh` creates a fresh Laravel project in `code/stage2/api/` (not committed), adds the JWT library, creates a least-privilege MySQL account, writes `.env`, copies the project's own files from `code/stage2/src/` over it, and starts `php artisan serve` on port 8181. It is adapted from the ASE 230 script `run1-5.sh`; its header explains what changed and why.
+
+**Prerequisites:** Ubuntu in WSL with MySQL and the database from the Stage 1 setup (steps 1–4 above), plus PHP 8.3 or later with the extensions Laravel needs, and Composer. Tested on Ubuntu 26.04, whose packages give PHP 8.5.
+
+**Steps:**
+
+1. Install PHP's extra extensions and Composer:
+   ```bash
+   sudo apt install composer unzip php-curl php-intl php-mbstring php-xml php-zip -y
+   ```
+
+2. Use the latest code (the Stage 1 steps check out the `stage1` tag):
+   ```bash
+   cd ~/projects/csc640
+   git checkout main
+   git pull
+   ```
+
+3. Make sure MySQL is running and the schema and test logins are current (safe to rerun):
+   ```bash
+   sudo service mysql start
+   sudo ./code/database/setup-database.sh --test-logins
+   ```
+
+4. Build, configure, and start Stage 2. The first run downloads Laravel and asks for `sudo` once, to create the MySQL account. The server stays in the foreground; stop it with Ctrl+C.
+   ```bash
+   ./code/stage2/run.sh
+   ```
+
+5. In a second terminal, run the acceptance tests:
+   ```bash
+   cd ~/projects/csc640
+   ./code/tests/acceptance.sh --stage 2
+   ```
+   Verify that all 74 tests passed and that 0 failed.
+
+The API is at http://localhost:8181/api/v1. Stage 1 can keep running on port 8180 at the same time.
+
+## Setup (Docker: both stages)
+
+Docker Compose runs MySQL, Stage 1, and Stage 2 together (`docker-compose.yml`). Stage 1 is served by PHP's built-in server instead of NGINX, and both stages use one database. The database is kept in memory, so it starts empty each time and the tests load their own data.
+
+**Prerequisites:** Ubuntu in WSL (no PHP, MySQL server, or NGINX needed), with ports 3306, 8180, and 8181 free. If the local services from the setups above are running, stop them first: `sudo systemctl stop mysql nginx php8.5-fpm`, and stop `run.sh`.
+
+**Steps:**
+
+1. Install Docker and the tools the test runner uses, and let your user run Docker without `sudo`:
+   ```bash
+   sudo apt update
+   sudo apt install docker.io docker-compose-v2 curl jq openssl mysql-client git -y
+   sudo usermod -aG docker $USER
+   ```
+   Close the terminal and run `wsl --shutdown` in Windows, then reopen it so the group change applies.
+
+2. Clone the repo (or use your existing clone, on `main`):
+   ```bash
+   mkdir -p ~/projects && cd ~/projects
+   git clone https://github.com/ritterpa/csc640
+   cd csc640
+   ```
+
+3. Build and start everything. This creates `.env` at the repository root with random passwords and secrets (git-ignored), builds the images, and waits until all three services are healthy. It is safe to rerun.
+   ```bash
+   ./code/docker/setup.sh
+   ```
+
+4. Run the acceptance tests against both stages:
+   ```bash
+   ./code/docker/test.sh
+   ```
+   Verify that each stage shows 74 passed and 0 failed. Add `--stage 1` or `--stage 2` to test one stage, and `--save` to save the results in `code/results/`.
+
+5. Open Stage 1's web pages at http://localhost:8180/. Stage 2's API is at http://localhost:8181/api/v1.
+
+6. Stop the stack when done:
+   ```bash
+   docker compose down
+   ```
+
 ## Web Pages
 
 Open the server's address in a browser (for example `http://localhost:8180/`) and sign in with an API account. The pages call the same REST API as the tests:
@@ -127,10 +215,11 @@ The same 74 tests run against both stages. The runner resets the database to kno
 
 ```bash
 ./code/tests/acceptance.sh | tee code/results/stage1-$(date +%F).txt              # Stage 1 (default)
-./code/tests/acceptance.sh --stage 2 | tee code/results/stage2-$(date +%F).txt    # Stage 2 (Laravel, Part 3)
+./code/tests/acceptance.sh --stage 2 | tee code/results/stage2-$(date +%F).txt    # Stage 2 (Laravel, started by run.sh)
+./code/docker/test.sh --save                                                      # both stages in Docker
 ```
 
-Each stage's settings (API address, `.env` file, database command) are at the top of `code/tests/acceptance.sh`. The output starts by naming the stage and code version tested.
+Each stage's settings (API address, `.env` file, database command) are at the top of `code/tests/acceptance.sh`; `code/docker/test.sh` runs the same script against the containers. The output starts by naming the stage and code version tested.
 
 The results of each run are recorded in the Results section of [acceptance.md](plan/acceptance.md).
 
@@ -153,7 +242,21 @@ Stage 1 is based on ASE 230 Module 1 (`module1/pdf/` in [nkuase/ase230](https://
 | NGINX with PHP-FPM (`setup-nginx.sh`) | [`5_Webserver_using_NGINX/2. Setting up NGINX for PHP.pdf`](https://github.com/nkuase/ase230/blob/main/module1/pdf/5_Webserver_using_NGINX/2.%20Setting%20up%20NGINX%20for%20PHP.pdf), pp. 12, 16, 24–26 |
 | Testing the API with curl (`acceptance.sh`) | [`6_RestAPI/4. Testing REST API Server.pdf`](https://github.com/nkuase/ase230/blob/main/module1/pdf/6_RestAPI/4.%20Testing%20REST%20API%20Server.pdf), pp. 6–13 |
 
-Stage 2 will use ASE 230 [module 2](https://github.com/nkuase/ase230/tree/main/module2) (Laravel) and [module 3](https://github.com/nkuase/ase230/tree/main/module3) (Docker, Hugo, GitHub).
+Stage 2 is based on ASE 230 Modules 2 and 3 (`module2/pdf/` and `module3/pdf/` in [nkuase/ase230](https://github.com/nkuase/ase230)). Page numbers are PDF pages, as a PDF viewer shows them.
+
+| Part of Stage 2 | Slides (file, pages) |
+|---|---|
+| Laravel project and `run.sh` prerequisites (PHP, Composer, `composer create-project`, `php artisan serve`) | [`0_story_telling/laravel_install.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/0_story_telling/laravel_install.pdf), pp. 1–2, 23–24, 27; [`1_Laravel/2. Laravel Installation and Project Structure.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/1_Laravel/2.%20Laravel%20Installation%20and%20Project%20Structure.pdf), pp. 5–7, 10–13 |
+| `run.sh`, adapted from [`run1-5.sh`](https://github.com/nkuase/ase230/blob/main/module2/code/1_Laravel/5.%20Bearer%20Token%20APIs/run1-5.sh) (its header lists the changes) | [`1_Laravel/5-2. run1-5.sh.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/1_Laravel/5-2.%20run1-5.sh.pdf), pp. 3–12 |
+| Routes and controllers (`routes/api.php`, the `/api/v1` route group, `Http/Controllers/`) | [`1_Laravel/3. Routes and Controllers.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/1_Laravel/3.%20Routes%20and%20Controllers.pdf), pp. 3–4, 6–11; [`1_Laravel/6-5. (Optional) Advanced MVC in Laravel.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/1_Laravel/6-5.%20%28Optional%29%20Advanced%20MVC%20in%20Laravel.pdf), pp. 3–5 |
+| Eloquent models over the existing tables, relationships, and run counts (`app/Models/`) | [`1_Laravel/4-1. Models and Database.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/1_Laravel/4-1.%20Models%20and%20Database.pdf), pp. 7–8, 16, 22–23; [`2_ORM/2. Eloquent Basics.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/2_ORM/2.%20Eloquent%20Basics.pdf), pp. 4–10; [`2_ORM/3-2. (Optional) Eloquent Relationships and Queries.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/2_ORM/3-2.%20%28Optional%29%20Eloquent%20Relationships%20and%20Queries.pdf), pp. 3–5, 11–13 |
+| Bearer token authentication and the scope middleware (`auth:jwt`, `RequireScope`); JWT kept instead of Sanctum tokens | [`1_Laravel/5-1. Bearer Token APIs.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/1_Laravel/5-1.%20Bearer%20Token%20APIs.pdf), pp. 5–8, 10 (Sanctum token vs. JWT), 19–21; `6-5. (Optional) Advanced MVC in Laravel.pdf`, p. 4 |
+| Validation errors kept at Stage 1's 400 instead of Laravel's 422 (`ApiInput`); 404 for missing records | `6-5. (Optional) Advanced MVC in Laravel.pdf`, pp. 6–7; `4-1. Models and Database.pdf`, pp. 29–30; `2. Eloquent Basics.pdf`, p. 10 |
+| Dockerfiles for Stage 1 and Stage 2 (`code/docker/stage1/`, `code/docker/app/`) | [`1_Docker/2. Docker and PHP.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/1_Docker/2.%20Docker%20and%20PHP.pdf), pp. 8–10; [`1_Docker/4-1. Containerizing Laravel with Docker.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/1_Docker/4-1.%20Containerizing%20Laravel%20with%20Docker.pdf), pp. 27–35 |
+| Docker Compose: MySQL service, health checks, settings in `.env`, volumes (`docker-compose.yml`, `setup.sh`) | [`1_Docker/3. Docker with PHP and NGINX.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/1_Docker/3.%20Docker%20with%20PHP%20and%20NGINX.pdf), pp. 4–9, 19–20, 24–25; `4-1. Containerizing Laravel with Docker.pdf`, pp. 9–15, 36–43; [`1_Docker/4-2. run1-5-docker.sh.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/1_Docker/4-2.%20run1-5-docker.sh.pdf), pp. 16–17 |
+| Testing with curl, including missing, invalid, and valid tokens (`acceptance.sh --stage 2`, `code/docker/test.sh`) | [`1_Laravel/5-3. Testing Bearer Tokens.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/1_Laravel/5-3.%20Testing%20Bearer%20Tokens.pdf), pp. 2, 7–8; [`1_Docker/4-3. Testing Laravel in Docker.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/1_Docker/4-3.%20Testing%20Laravel%20in%20Docker.pdf), pp. 3–12 |
+
+The slides don't cover two parts of Stage 2, which follow the Laravel documentation instead: the API Resources that build every response ([Eloquent: API Resources](https://laravel.com/docs/eloquent-resources)), and the custom stateless `jwt` guard ([closure request guards](https://laravel.com/docs/authentication#closure-request-guards)).
 
 ## AI Assistance
 
