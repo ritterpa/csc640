@@ -1,0 +1,3 @@
+[submodule "presentation/site/themes/hextra"]
+	path = presentation/site/themes/hextra
+	url = https://github.com/imfing/hextra

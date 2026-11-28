@@ -23,7 +23,7 @@ The project is built in two stages that pass the same acceptance tests:
 - [Stage 1 tutorial](presentation/stage1-tutorial.md) ([PDF](presentation/stage1-tutorial.pdf)): Marp slides explaining every endpoint's method, path, inputs, outputs, and authentication, with real success and failure examples.
 - [Saved test results](code/results/): output of each acceptance test run, including the milestone re-runs.
 - [Database schema](code/database/Deploy-InfraLogging.mysql.sql): tables, indexes, stored procedures, and the API login table.
-- [Documentation site](https://ritterpa.github.io/csc640-docs/) (moving to this repository in Stage 2; see [`.github/workflows/hugo.yml`](.github/workflows/hugo.yml)).
+- [Documentation site](https://ritterpa.github.io/csc640/): the Stage 2 tutorial (Hugo, Hextra theme), built from [`presentation/site/`](presentation/site/) and published to GitHub Pages by [`.github/workflows/hugo.yml`](.github/workflows/hugo.yml) on every push.
 - [Canvas progress page](https://nku.instructure.com/courses/92884/pages/individual-project-progress-page-of-paul-ritter-in-csc640) (requires NKU Canvas login).
 
 ## APIs
@@ -223,6 +223,17 @@ Each stage's settings (API address, `.env` file, database command) are at the to
 
 The results of each run are recorded in the Results section of [acceptance.md](plan/acceptance.md).
 
+## Documentation Site
+
+The tutorial site's source is in `presentation/site/`, a Hugo site that uses the [Hextra](https://github.com/imfing/hextra) theme. The theme is a git submodule pinned to release v0.13.0. GitHub Actions builds and publishes the site on every push to `main`. To preview it locally (Hugo 0.146 or later):
+
+```bash
+git submodule update --init                 # downloads the theme (or clone with --recurse-submodules)
+sudo apt install hugo -y
+cd presentation/site
+hugo server                                 # http://localhost:1313/csc640/
+```
+
 ## References
 
 - ASE 230 [module 1](https://github.com/nkuase/ase230/tree/main/module1) (PHP and MySQL): Stage 1.
@@ -255,6 +266,8 @@ Stage 2 is based on ASE 230 Modules 2 and 3 (`module2/pdf/` and `module3/pdf/` i
 | Dockerfiles for Stage 1 and Stage 2 (`code/docker/stage1/`, `code/docker/app/`) | [`1_Docker/2. Docker and PHP.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/1_Docker/2.%20Docker%20and%20PHP.pdf), pp. 8–10; [`1_Docker/4-1. Containerizing Laravel with Docker.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/1_Docker/4-1.%20Containerizing%20Laravel%20with%20Docker.pdf), pp. 27–35 |
 | Docker Compose: MySQL service, health checks, settings in `.env`, volumes (`docker-compose.yml`, `setup.sh`) | [`1_Docker/3. Docker with PHP and NGINX.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/1_Docker/3.%20Docker%20with%20PHP%20and%20NGINX.pdf), pp. 4–9, 19–20, 24–25; `4-1. Containerizing Laravel with Docker.pdf`, pp. 9–15, 36–43; [`1_Docker/4-2. run1-5-docker.sh.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/1_Docker/4-2.%20run1-5-docker.sh.pdf), pp. 16–17 |
 | Testing with curl, including missing, invalid, and valid tokens (`acceptance.sh --stage 2`, `code/docker/test.sh`) | [`1_Laravel/5-3. Testing Bearer Tokens.pdf`](https://github.com/nkuase/ase230/blob/main/module2/pdf/1_Laravel/5-3.%20Testing%20Bearer%20Tokens.pdf), pp. 2, 7–8; [`1_Docker/4-3. Testing Laravel in Docker.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/1_Docker/4-3.%20Testing%20Laravel%20in%20Docker.pdf), pp. 3–12 |
+| Hugo site (`presentation/site/`: `hugo.toml`, `baseURL`, content pages) | [`0_story_telling/hugo_installation.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/0_story_telling/hugo_installation.pdf), pp. 1–7; [`2_Hugo/2. Getting Started with Hugo.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/2_Hugo/2.%20Getting%20Started%20with%20Hugo.pdf), pp. 4–13 |
+| GitHub Actions publishing to GitHub Pages (`.github/workflows/hugo.yml`) | [`3_Github_io/4. Github_io_Hugo_Deployment.pdf`](https://github.com/nkuase/ase230/blob/main/module3/pdf/3_Github_io/4.%20Github_io_Hugo_Deployment.pdf), pp. 3, 5–6, 11, 13 |
 
 The slides don't cover two parts of Stage 2, which follow the Laravel documentation instead: the API Resources that build every response ([Eloquent: API Resources](https://laravel.com/docs/eloquent-resources)), and the custom stateless `jwt` guard ([closure request guards](https://laravel.com/docs/authentication#closure-request-guards)).
 

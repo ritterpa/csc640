@@ -1,1 +1,6 @@
 .env
+
+# Hugo build output (presentation/site)
+presentation/site/public/
+presentation/site/resources/_gen/
+.hugo_build.lock

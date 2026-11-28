@@ -1,0 +1,60 @@
+# Hugo site for the InfraLogging REST API tutorial (Stage 2).
+# Built and published to GitHub Pages by .github/workflows/hugo.yml on every
+# push to main (ASE 230 module3/pdf/3_Github_io/4. Github_io_Hugo_Deployment.pdf).
+# The workflow passes the real Pages address with --baseURL; this one is for
+# local previews (hugo server).
+baseURL = "https://ritterpa.github.io/csc640/"
+title = "InfraLogging REST API"
+languageCode = "en-us"
+
+# Hextra, added as a git submodule in themes/hextra and pinned to a release tag.
+theme = "hextra"
+
+enableRobotsTXT = true
+
+[markup.goldmark.renderer]
+  unsafe = true            # Hextra's home page uses inline HTML
+
+[markup.highlight]
+  noClasses = false
+
+[[menu.main]]
+  name = "Tutorial"
+  pageRef = "/docs"
+  weight = 1
+
+[[menu.main]]
+  name = "API"
+  pageRef = "/docs/api"
+  weight = 2
+
+[[menu.main]]
+  name = "Search"
+  weight = 3
+  [menu.main.params]
+    type = "search"
+
+[[menu.main]]
+  name = "GitHub"
+  url = "https://github.com/ritterpa/csc640"
+  weight = 4
+  [menu.main.params]
+    icon = "github"
+
+[params]
+  description = "Tutorial and reference for the InfraLogging REST API, built twice: raw PHP (Stage 1) and Laravel (Stage 2)."
+
+  [params.navbar]
+    displayTitle = true
+    displayLogo = false
+
+  [params.footer]
+    displayCopyright = false
+    displayPoweredBy = true
+
+  [params.editURL]
+    enable = true
+    base = "https://github.com/ritterpa/csc640/edit/main/presentation/site/content"
+
+  [params.page]
+    width = "wide"

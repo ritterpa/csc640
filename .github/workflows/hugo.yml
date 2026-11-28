@@ -20,7 +20,7 @@ jobs:
     outputs:
       site: ${{ steps.site.outputs.exists }}
     env:
-      HUGO_VERSION: 0.140.0   # use the version `hugo version` reports on your machine
+      HUGO_VERSION: 0.154.5   # Ubuntu 26.04's hugo package (local previews); Hextra needs 0.146 or later
     steps:
       - uses: actions/checkout@v4
         with:
