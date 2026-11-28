@@ -15,11 +15,143 @@ style: |
 
 # Stage 2 Evaluation
 
+**Total: 100 points.** Submit in HW4 Part 3.
+
 - **Student:** Paul Ritter
 - **Project:** InfraLogging REST API (Option 2)
 - **Repository:** https://github.com/ritterpa/csc640
+- **Submitted version:** tag [`stage2`](https://github.com/ritterpa/csc640/tree/stage2) (Stage 1: tag [`stage1`](https://github.com/ritterpa/csc640/tree/stage1))
+- **Documentation site:** https://ritterpa.github.io/csc640/
 
-This version contains the **SOLID review** of the Stage 2 (Laravel) code. The graded sections (schedule, implementation, tutorial) are added with Milestone 4, as planned in [`HW4_plan_stage2.md`](HW4_plan_stage2.md).
+See `HW4.md` for common requirements and peer review. The criteria below describe Option 2. After the graded sections comes the **SOLID review** of the Stage 2 code.
+
+---
+
+## Self-Grading Rules
+
+Self-score each row and link to evidence. Full credit requires the stated working behavior and evidence. Submit this evaluation first, then complete the assigned peer reviews after the Part deadline. The instructor confirms the final 0–100 score after considering the self-evaluation, peer reviews, and submitted evidence; peer scores are not averaged mechanically.
+
+---
+
+<!-- _class: small -->
+
+## Schedule (20 points)
+
+| Criterion | Points | Earned |
+|---|---:|---|
+| Milestones in `HW4_plan_stage2.md` were completed on or before their planned dates; score = 10 × milestones on time ÷ total milestones | 10 | **10** /10 |
+| Plan vs Actual dates were recorded and kept up to date throughout, and changes are explained (master copy in `plan/`, linked from your Canvas progress page) | 10 | **10** /10 |
+| **Total** | **20** | **20** /20 |
+
+---
+
+<!-- _class: tiny -->
+
+## Schedule: Evidence
+
+- **Plan:** [`plan/HW4_plan_stage2.md`](https://github.com/ritterpa/csc640/blob/stage2/plan/HW4_plan_stage2.md), linked from my Canvas progress page.
+- **Milestone 1** (planned Nov 25, done **Nov 25**): Laravel foundation, `run.sh`, models, and JWT login; **28 of 28** E00–E04 tests pass, commit `dbf6b18` ([`stage2-milestone1-2026-11-25.txt`](https://github.com/ritterpa/csc640/blob/stage2/code/results/stage2-milestone1-2026-11-25.txt)).
+- **Milestone 2** (planned Dec 2, done **Nov 27**): all 13 endpoints; **73 of 73** pass through `run.sh`, commit `c5b58b1` ([`stage2-milestone2-2026-11-27.txt`](https://github.com/ritterpa/csc640/blob/stage2/code/results/stage2-milestone2-2026-11-27.txt)).
+- **Milestone 3** (planned Dec 5, done **Nov 27**): Docker Compose and `setup.sh`; **73 of 73** pass in the container, commit `0ecf6e4` ([`stage2-docker-2026-11-27.txt`](https://github.com/ritterpa/csc640/blob/stage2/code/results/stage2-docker-2026-11-27.txt)).
+- **Milestone 4** (planned Dec 8): Hugo site and GitHub Pages workflow, `comparison.md`, README Stage 2 sections, this evaluation, and the `stage2` tag.
+- **Changes explained:** the plan records why Milestones 2 and 3 finished early, and a "Changes from the Plan" slide covers `test.sh`, Stage 1 in Docker, and the 74th test.
+- **Steady progress:** over 50 commits from Nov 23 to Nov 28; each refactor has its own commit and saved test results ([commit history](https://github.com/ritterpa/csc640/commits/main)).
+
+---
+
+## Implementation and Quality (60 points)
+
+Everything below is evaluated on the application **running**: Laravel through `run.sh`, and Docker through `setup.sh`.
+
+---
+
+<!-- _class: small -->
+
+| Criterion | Points | Earned |
+|---|---:|---|
+| Stage 1 API contract implemented with Laravel routing/controllers | 5 | **5** /5 |
+| Eloquent models and appropriate relationships; no raw SQL for application database operations | 5 | **5** /5 |
+| Sanctum or equivalent Bearer authentication: authorized access and invalid/missing-token rejection | 5 | **5** /5 |
+| Same Stage 1 acceptance assertions run against Laravel, with side-by-side results for both versions | 5 | **5** /5 |
+
+---
+
+<!-- _class: small -->
+
+## Implementation and Quality (cont.)
+
+| Criterion | Points | Earned |
+|---|---:|---|
+| Adapted shell script with explanation and references | 5 | **5** /5 |
+| `run.sh` starts the Laravel application from documented prerequisites, and the acceptance tests pass against it | 15 | **15** /15 |
+| Docker/Compose configuration runs the application and its required services | 10 | **10** /10 |
+| `setup.sh` builds and starts the environment, and the acceptance tests pass against the container | 10 | **10** /10 |
+| **Total** | **60** | **60** /60 |
+
+---
+
+<!-- _class: tiny -->
+
+## Implementation and Quality: Evidence
+
+- **Contract:** [`routes/api.php`](https://github.com/ritterpa/csc640/blob/stage2/code/stage2/src/routes/api.php) maps all 13 endpoints under `/api/v1` to 7 controllers. Responses use API Resources and the same error format, status codes, and order of checks as Stage 1.
+- **Eloquent:** 6 models in [`app/Models`](https://github.com/ritterpa/csc640/tree/stage2/code/stage2/src/app/Models) over the existing schema, with `hasMany`/`belongsTo` relationships between scripts, runs, log entries, exceptions, and metrics. There is no raw SQL anywhere in `code/stage2/src`, and the app's MySQL account has only SELECT, INSERT, and UPDATE.
+- **Bearer authentication:** a stateless JWT guard (`auth:jwt`), equivalent to Sanctum, plus scope middleware. It keeps Stage 1's tokens, since Sanctum's would fail two tests. Each of the 12 protected endpoints passes a valid-token test, a missing-token test (`-TM`), and an invalid-token test (`-TI`), along with expired-token and wrong-scope tests.
+- **Same assertions, side by side:** the unchanged [`acceptance.sh`](https://github.com/ritterpa/csc640/blob/stage2/code/tests/acceptance.sh) runs against both stages. Both pass **74 of 74**: [Stage 1](https://github.com/ritterpa/csc640/blob/stage2/code/results/stage1-docker-2026-11-28.txt) and [Stage 2](https://github.com/ritterpa/csc640/blob/stage2/code/results/stage2-docker-2026-11-28.txt), recorded in [`acceptance.md`](https://github.com/ritterpa/csc640/blob/stage2/plan/acceptance.md#6-results).
+
+---
+
+<!-- _class: tiny -->
+
+## Implementation and Quality: Evidence (cont.)
+
+- **Adapted script:** [`run.sh`](https://github.com/ritterpa/csc640/blob/stage2/code/stage2/run.sh) follows ASE 230's `run1-5.sh`. Its header cites the script and slides and explains each change (JWT instead of Sanctum, the existing schema instead of migrations, a least-privilege account, safe reruns).
+- **`run.sh` works:** the README's [Stage 2 setup](https://github.com/ritterpa/csc640/blob/stage2/README.md#setup-stage-2-laravel-with-runsh) lists the prerequisites and steps. Following them in the WSL clone on the final code passes **74 of 74** ([`stage2-2026-11-28.txt`](https://github.com/ritterpa/csc640/blob/stage2/code/results/stage2-2026-11-28.txt)).
+- **Docker/Compose:** [`docker-compose.yml`](https://github.com/ritterpa/csc640/blob/stage2/docker-compose.yml) runs MySQL 8.4, Stage 1, and the Laravel app, with health checks and per-stage least-privilege accounts. Images are in [`code/docker`](https://github.com/ritterpa/csc640/tree/stage2/code/docker), on PHP 8.5.
+- **`setup.sh` works:** [`setup.sh`](https://github.com/ritterpa/csc640/blob/stage2/code/docker/setup.sh) creates the secrets, builds, starts, and waits until all services are healthy. [`test.sh`](https://github.com/ritterpa/csc640/blob/stage2/code/docker/test.sh) runs it and then the tests: **74 of 74** in each stage ([Stage 2](https://github.com/ritterpa/csc640/blob/stage2/code/results/stage2-docker-2026-11-28.txt)).
+
+---
+
+<!-- _class: small -->
+
+## Documentation and Publication (20 points)
+
+| Criterion | Points | Earned |
+|---|---:|---|
+| Hugo tutorial adapted from Stage 1; accurate API, setup/run/test instructions and examples | 10 | **10** /10 |
+| Half-page `comparison.md`: automation benefits, costs, remaining manual work, and links to test results | 5 | **5** /5 |
+| GitHub Actions builds and publishes the documentation site to GitHub Pages on push, with working project links | 5 | **5** /5 |
+| **Total** | **20** | **20** /20 |
+
+---
+
+<!-- _class: tiny -->
+
+## Documentation and Publication: Evidence
+
+- **Hugo tutorial:** https://ritterpa.github.io/csc640/, built from [`presentation/site`](https://github.com/ritterpa/csc640/tree/stage2/presentation/site) with the Hextra theme. It is adapted from the [Stage 1 tutorial](https://github.com/ritterpa/csc640/blob/stage2/presentation/stage1-tutorial.md) and has:
+  - setup through Docker or `run.sh`, and how to run the tests;
+  - conventions, authentication, and errors;
+  - a page for each of the 13 endpoints, with a success and a failure example captured from Stage 2;
+  - a page on the Stage 2 architecture.
+- **Comparison:** [`presentation/comparison.md`](https://github.com/ritterpa/csc640/blob/stage2/presentation/comparison.md) covers what Laravel and Docker automated, what stayed manual, and the benefits and costs, with links to both stages' results.
+- **Publication:** [`.github/workflows/hugo.yml`](https://github.com/ritterpa/csc640/blob/stage2/.github/workflows/hugo.yml) builds the site with Hugo and deploys it to GitHub Pages on every push to `main`. The site links to the repository's code, tests, and results.
+- GitHub Pages hosts only the documentation; the test results above come from running the API.
+
+---
+
+<!-- _class: small -->
+
+## Final Checks
+
+- [x] Both runnable stages are preserved and clearly identified in GitHub: `code/stage1` (tag `stage1`) and `code/stage2` (tag `stage2`).
+- [x] My HW1 GitHub repository has `code/` (app, scripts, Docker, tests/results), `presentation/` (documentation source and comparison), and `plan/` (updated Plan vs Actual).
+- [x] README, criteria, and test results are in my HW1 GitHub repository; its link is on my HW1 Canvas progress page.
+- [x] No secrets are committed (`.env` is git-ignored); required build and configuration files are included.
+- [x] Cited reused materials (ASE 230 slides by file and page, in the README) and AI assistance; I can explain the code, tests, and design.
+- [x] I will submit `peer-review.md` (from `peer-review-example.md`) on Canvas (HW4 Part 3 Peer Review).
+
+**Total: 100 /100** (Schedule 20 + Implementation 60 + Documentation 20)
 
 ---
 
