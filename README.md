@@ -19,6 +19,7 @@ The project is built in two stages that pass the same acceptance tests:
 
 - [Acceptance tests](plan/acceptance.md): 74 executable tests for all 13 APIs, the seed data, and the test results.
 - [Stage 1 plan](plan/HW4_plan_stage1.md) and [Stage 2 plan](plan/HW4_plan_stage2.md): milestones with planned and actual dates.
+- [Stage 1 vs. Stage 2 comparison](presentation/comparison.md): what Laravel and Docker automated, what stayed manual, and the benefits and costs, with links to both stages' test results.
 - [Stage 1 evaluation](plan/stage1_evaluation.md) and [Stage 2 evaluation](plan/stage2_evaluation.md) (in progress; has the SOLID review of the Laravel code).
 - [Stage 1 tutorial](presentation/stage1-tutorial.md) ([PDF](presentation/stage1-tutorial.pdf)): Marp slides explaining every endpoint's method, path, inputs, outputs, and authentication, with real success and failure examples.
 - [Saved test results](code/results/): output of each acceptance test run, including the milestone re-runs.

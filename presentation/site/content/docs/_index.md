@@ -20,6 +20,8 @@ The same API is built twice, and both builds pass the same 74 acceptance tests u
 | Base URL | `http://localhost:8180` | `http://localhost:8181` |
 | Code | [`code/stage1`](https://github.com/ritterpa/csc640/tree/main/code/stage1) (tag [`stage1`](https://github.com/ritterpa/csc640/tree/stage1)) | [`code/stage2`](https://github.com/ritterpa/csc640/tree/main/code/stage2) |
 
+For what Laravel and Docker automated, what stayed manual, and what they cost, see the [Stage 1 vs. Stage 2 comparison](https://github.com/ritterpa/csc640/blob/main/presentation/comparison.md).
+
 This tutorial is adapted from the [Stage 1 tutorial](https://github.com/ritterpa/csc640/blob/main/presentation/stage1-tutorial.md). Its examples use Stage 2 on port 8181. Every request works the same way on Stage 1 at port 8180.
 
 ## How to use this tutorial
