@@ -283,9 +283,12 @@ Both stages run the same 74 tests with one command each. The `--stage` option se
 
 # Stage 2 (Laravel)
 ./code/tests/acceptance.sh --stage 2 | tee code/results/stage2-$(date +%F).txt
+
+# Both stages in Docker (builds and starts the stack, then runs the tests per stage)
+./code/docker/test.sh --save
 ```
 
-The first lines of the output name the stage, the API address, and the code version tested (for example `stage1`), so every saved results file identifies what it tested. The Stage 2 settings are placeholders until Stage 2 is built in Part 3. `BASE`, `MYSQL`, and `JWT_SECRET` can still override any setting for a single run.
+The first lines of the output name the stage, the API address, and the code version tested (for example `stage1`), so every saved results file identifies what it tested. Stage 2's settings point at the Laravel app started by `code/stage2/run.sh`. `code/docker/test.sh` runs this same script against the Docker stack: it sets `MYSQL` and `JWT_SECRET` for the containers and keeps each stage's own address, since Docker publishes the same ports. `BASE`, `MYSQL`, and `JWT_SECRET` can override any setting for a single run.
 
 The exit code is 0 only when all 74 tests pass. If any test fails, the exit code is 1. If a setup problem stops the run (for example MySQL not running or the API unreachable), it exits with code 2 and says why.
 
@@ -336,11 +339,12 @@ Record every run here and keep the matching output file in `results/`.
 #   ./code/tests/acceptance.sh              # Stage 1: raw PHP + MySQL behind NGINX
 #   ./code/tests/acceptance.sh --stage 2    # Stage 2: Laravel
 #
-# Both stages run the same 73 tests. Only the settings in stage_settings()
+# Both stages run the same 74 tests. Only the settings in stage_settings()
 # below differ. Any of these can also be overridden for a single run:
 #   BASE        API address
 #   JWT_SECRET  server's token secret (default: read from the stage's .env)
 #   MYSQL       command that runs SQL (default: mysql if it can log in, else sudo mysql)
+#   LABEL       what the first output line calls the setup (default: the stage's name)
 # Example: BASE=http://localhost:9000 ./code/tests/acceptance.sh --stage 2
 #
 # Exit codes: 0 = all tests passed, 1 = some tests failed, 2 = setup problem.
@@ -350,7 +354,7 @@ DIR="$(cd "$(dirname "$0")" && pwd)"   # code/tests
 CODE="$(cd "$DIR/.." && pwd)"          # code
 
 # ---- Per-stage settings ----
-# The Stage 2 values are placeholders until Stage 2 is built (HW4 Part 3).
+# Stage 2 runs from code/stage2/run.sh; its Docker settings come in Part 3.
 stage_settings() {
   case "$1" in
     1)
@@ -363,9 +367,9 @@ stage_settings() {
     2)
       STAGE_NAME="Stage 2 (Laravel)"
       STAGE_BASE="http://localhost:8181"
-      STAGE_ENV="$CODE/stage2/.env"
+      STAGE_ENV="$CODE/stage2/api/.env"   # the Laravel project created by code/stage2/run.sh
       STAGE_MYSQL=""        # for Docker, e.g.: docker compose exec -T db mysql -uroot -p<password>
-      STAGE_SETUP="the Stage 2 setup steps in the README"
+      STAGE_SETUP="./code/stage2/run.sh"
       ;;
     *) return 1 ;;
   esac
@@ -391,7 +395,7 @@ trap 'rm -f "$BODY"' EXIT
 setup_error() { echo "SETUP ERROR: $*" >&2; exit 2; }
 
 # Record what was tested, so a saved results file identifies its stage and code version.
-echo "Acceptance tests: $STAGE_NAME at $BASE"
+echo "Acceptance tests: ${LABEL:-$STAGE_NAME} at $BASE"
 echo "Code version: $(git -C "$DIR" describe --tags --always --dirty 2>/dev/null || echo unknown); run $(date '+%F %T')"
 echo "----"
 
@@ -618,6 +622,8 @@ t E06-F2 PATCH /api/v1/runs/$R3 "$WRITE" 400 "$E400" '{"status":"Done","endTimeU
 
 # E08-S1: Add log entry: returns 201 with a new logId, attached to R1, with the submitted level; jsonData is accepted as an object.
 t E08-S1 POST /api/v1/runs/$R1/logs "$WRITE" 201 ".data.logId > 0 and .data.runId == \"$R1\" and .data.level == \"Information\"" '{"timestampUtc":"2026-11-01T08:06:00.000Z","level":"Information","eventName":"Verify","message":"Verification passed","jsonData":{"files":1200}}'
+# E08-S2: JSON values are kept as sent: empty objects (top-level and nested) stay {} and are not turned into [], and an object with number-like keys stays an object.
+t E08-S2 POST /api/v1/runs/$R1/logs "$WRITE" 201 '.data.jsonData == {"empty":{},"nested":{"a":{}},"keys":{"0":"x","1":"y"},"list":[]}' '{"timestampUtc":"2026-11-01T08:06:30.000Z","level":"Debug","eventName":"JsonShapes","jsonData":{"empty":{},"nested":{"a":{}},"keys":{"0":"x","1":"y"},"list":[]}}'
 # E08-F1: Input validation: a log level outside Trace..Critical is rejected with 400.
 t E08-F1 POST /api/v1/runs/$R1/logs "$WRITE" 400 "$E400" '{"timestampUtc":"2026-11-01T08:06:00.000Z","level":"Loud","eventName":"Verify"}'
 # E08-F2: Parent run not found: adding a log entry to a nonexistent run returns 404.

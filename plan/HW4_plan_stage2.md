@@ -39,8 +39,8 @@ style: |
 
 1. **What:** All 13 endpoints implemented with Laravel routes, controllers, and Eloquent, with no raw SQL. All 73 tests pass against the app started by `run.sh`. Stage 1 and Stage 2 results are saved side by side in `code/results/` and recorded in `plan/acceptance.md`.
 2. **When (Plan):** Dec 2, 2026
-3. **When (Actual):** TBD
-4. **Comment:** Allows for the Thanksgiving break (Nov 26–29).
+3. **When (Actual):** Nov 27, 2026
+4. **Comment:** The plan allowed for the Thanksgiving break (Nov 26–29); it finished early, during the break. 73 of 73 tests pass against the app started by `run.sh` (commit c5b58b1); results in code/results/stage2-milestone2-2026-11-27.txt. Afterward, a SOLID review led to refactors, each its own commit with saved results (see `stage2_evaluation.md`).
 
 ---
 
@@ -51,8 +51,16 @@ style: |
    - `setup.sh` builds and starts everything.
    - All 74 tests pass against the container.
 2. **When (Plan):** Dec 5, 2026
-3. **When (Actual):** TBD
-4. **Comment:** Uses ASE 230 module 3. The test runner gets a target for the container.
+3. **When (Actual):** Nov 27, 2026
+4. **Comment:** Uses ASE 230 module 3. Finished early, right after Milestone 2 (commit 0ecf6e4): 73 of 73 tests passed in the container, the suite size then (code/results/stage2-docker-2026-11-27.txt). Changes from the plan are on the next slide.
+
+---
+
+### Milestone 3: Changes from the Plan
+
+- Instead of a container target in the test runner, `code/docker/test.sh` runs `setup.sh` and then the same `acceptance.sh` against the container.
+- Stage 1 was added to the stack (commit 8e62c35), so both stages are tested the same way against one database.
+- Test E08-S2 was added for a bug fixed in both stages, so the suite has 74 tests. Both stages pass 74 of 74 on PHP 8.5 (commit 39b09b1; code/results/stage*-docker-2026-11-28.txt).
 
 ---
 
