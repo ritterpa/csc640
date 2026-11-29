@@ -200,17 +200,26 @@ Every fix passed all acceptance tests; from #3 on, responses were also shown to 
 
 <!-- _class: small -->
 
-## SOLID Review: Left As Is
+## SOLID Review: Left As Is (1 of 2)
 
 | # | Principle | Finding | Why it was left |
 |---:|---|---|---|
-| 8 | OCP | `ApiError::fromThrowable()` is a type switch | It is the one place that maps errors to the Stage 1 error format, and its default branch handles any new type safely. Per-type handlers would have to be registered in exactly the right order, and an error there fails silently. |
-| 9 | LSP | (no violation) | Every subclass keeps its parent's contract. For example, `RunResource` returns a superset of `RunSummaryResource`. |
-| 10 | ISP | `ApiInput` is a set of static helpers | After #4 it is cohesive: every method parses or validates request input. Splitting it would give single-method classes. |
-| 11 | ISP | Resources use `@mixin` access to the whole model | This is how Laravel Resources are designed to work. |
-| 14 | DIP | Controllers query Eloquent models directly | This is idiomatic Laravel. The one place it mattered, the write logic, moved into `StartRun` (#1). |
+| 8 | OCP | `ApiError::fromThrowable()` is a type switch | It is the one place that maps errors to the Stage 1 format, and its default branch handles new types safely. Per-type handlers would depend on registration order, and a mistake there fails silently. |
+| 9 | LSP | (no violation) | Every subclass keeps its parent's contract (`RunResource` is a superset of `RunSummaryResource`). |
 
-`ApiInput`, `DateInput`, and `Format` stay static on purpose (#12): they are pure functions with no state or configuration.
+---
+
+<!-- _class: small -->
+
+## SOLID Review: Left As Is (2 of 2)
+
+| # | Principle | Finding | Why it was left |
+|---:|---|---|---|
+| 10 | ISP | `ApiInput` is a set of static helpers | After #4 it is cohesive: every method handles request input. Splitting it would give single-method classes. |
+| 11 | ISP | Resources use `@mixin` access to the whole model | This is how Laravel Resources are designed to work. |
+| 14 | DIP | Controllers query Eloquent models directly | Idiomatic Laravel. The write logic, where it mattered, moved into `StartRun` (#1). |
+
+#12: `ApiInput`, `DateInput`, and `Format` stay static on purpose; they are pure functions with no state.
 
 ---
 
