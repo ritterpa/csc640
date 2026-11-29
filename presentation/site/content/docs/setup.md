@@ -3,7 +3,7 @@ title: Setup
 weight: 2
 ---
 
-There are two ways to run Stage 2: start Laravel directly with `run.sh`, or run both stages and MySQL in Docker. Both use Ubuntu in WSL and pass the same 74 tests. They use the same ports (3306, 8180, 8181), so run only one at a time.
+There are two ways to run Stage 2: start Laravel directly with [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh), or run both stages and MySQL in Docker. Both use Ubuntu in WSL and pass the same 74 tests. They use the same ports (3306, 8180, 8181), so run only one at a time.
 
 ## Option A: Docker (both stages)
 
@@ -39,22 +39,22 @@ This creates `.env` at the repository root with random passwords and secrets (it
 
 ### Use it
 
-- Stage 1 web pages and API: `http://localhost:8180/`
-- Stage 2 API: `http://localhost:8181/api/v1`
-- Run the tests: see [Testing](../testing).
+- Stage 1 web pages and API: [`http://localhost:8180/`](http://localhost:8180/)
+- Stage 2 API: [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1)
+- Run the tests: see [`Testing`](../testing).
 - Stop the stack: `docker compose down`
 
 {{% /steps %}}
 
 ## Option B: Laravel with `run.sh`
 
-[`code/stage2/run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh) is adapted from the ASE 230 script `run1-5.sh`. It does the following:
+[`code/stage2/run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh) is adapted from the ASE 230 script [`run1-5.sh`](https://github.com/nkuase/ase230/blob/main/module2/code/1_Laravel/5.%20Bearer%20Token%20APIs/run1-5.sh). It does the following:
 
 1. Checks the prerequisites.
 2. Creates a fresh Laravel project in `code/stage2/api/` (not committed) and adds the JWT library.
 3. Creates a least-privilege MySQL account (SELECT, INSERT, and UPDATE; no DELETE).
 4. Writes `.env`.
-5. Copies the project's own files from `code/stage2/src/` over the new project.
+5. Copies the project's own files from [`code/stage2/src/`](https://github.com/ritterpa/csc640/tree/main/code/stage2/src) over the new project.
 6. Starts `php artisan serve` on port 8181.
 
 It can be run again at any time.
@@ -96,8 +96,8 @@ This deploys the schema and creates the test logins `reader` and `writer`. It is
 ./code/stage2/run.sh
 ```
 
-The first run downloads Laravel and asks for `sudo` once, to create the MySQL account. The server stays in the foreground at `http://localhost:8181`; stop it with Ctrl+C. Use `./code/stage2/run.sh --setup-only` to build and configure without starting it.
+The first run downloads Laravel and asks for `sudo` once, to create the MySQL account. The server stays in the foreground at [`http://localhost:8181`](http://localhost:8181); stop it with Ctrl+C. Use `./code/stage2/run.sh --setup-only` to build and configure without starting it.
 
 {{% /steps %}}
 
-To run Stage 1 without Docker as well, see [Setup (Stage 1)](https://github.com/ritterpa/csc640#setup-stage-1) in the README. It adds NGINX on port 8180.
+To run Stage 1 without Docker as well, see [`Setup (Stage 1)`](https://github.com/ritterpa/csc640#setup-stage-1) in the [`README`](https://github.com/ritterpa/csc640/blob/main/README.md). It adds NGINX on port 8180.

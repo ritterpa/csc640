@@ -26,7 +26,7 @@ style: |
 
 Paul Ritter · CSC 640 · HW4 Stage 1
 
-Repository: https://github.com/ritterpa/csc640 (tag `stage1`)
+Repository: [`https://github.com/ritterpa/csc640`](https://github.com/ritterpa/csc640) (tag `stage1`)
 
 Every example in this tutorial is a real request and response from the Stage 1 server, captured with the seed data loaded.
 
@@ -116,7 +116,7 @@ The server checks in this order: token (401), then scope (403), then input (400)
 
 ## The example data
 
-The examples use the seed data from `code/tests/seed.sql` (the same data the acceptance tests use):
+The examples use the seed data from [`code/tests/seed.sql`](https://github.com/ritterpa/csc640/blob/stage1/code/tests/seed.sql) (the same data the acceptance tests use):
 
 | Name | Run ID | What it is |
 |---|---|---|
@@ -1237,7 +1237,7 @@ curl -s \
 
 ## Try it yourself
 
-From a clone of the repository (see the README for package installation):
+From a clone of the repository (see the [`README`](https://github.com/ritterpa/csc640/blob/stage1/README.md) for package installation):
 
 ```bash
 sudo ./code/database/setup-database.sh --test-logins   # schema, API account, test logins
@@ -1245,8 +1245,8 @@ sudo ./code/nginx/setup-nginx.sh                       # NGINX + PHP-FPM on port
 ./code/tests/acceptance.sh                             # 73 tests: 73 passed, 0 failed
 ```
 
-- **Web viewer:** `http://localhost:8180/`. Sign in as `reader` or `writer`.
-- **Full contract and tests:** `plan/acceptance.md`.
-- **Saved results:** `code/results/`.
+- **Web viewer:** [`http://localhost:8180/`](http://localhost:8180/). Sign in as `reader` or `writer`.
+- **Full contract and tests:** [`plan/acceptance.md`](https://github.com/ritterpa/csc640/blob/stage1/plan/acceptance.md).
+- **Saved results:** [`code/results/`](https://github.com/ritterpa/csc640/tree/stage1/code/results).
 
 The acceptance tests reset the database to the seed data before running, so use a development database.

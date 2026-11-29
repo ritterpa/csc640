@@ -3,7 +3,7 @@
 These tests define when an API endpoint is "done." The same tests run, unchanged, against **Stage 1** (raw PHP + MySQL behind NGINX) and **Stage 2** (Laravel). Only the base URL changes between stages.
 
 - **Scope:** the 13 APIs approved in the HW1 proposal (`E00`–`E12` below). `E00` is the login endpoint that issues the bearer tokens the other 12 APIs require.
-- **Runner:** `code/tests/acceptance.sh` (full script in the appendix). It checks both the HTTP status and the JSON content of every response, prints `PASS`/`FAIL` per test, and exits nonzero if any test fails.
+- **Runner:** [`code/tests/acceptance.sh`](../code/tests/acceptance.sh) (full script in the appendix). It checks both the HTTP status and the JSON content of every response, prints `PASS`/`FAIL` per test, and exits nonzero if any test fails.
 - **Rule:** a failing test is fixed in the code, never by weakening the test.
 
 ---
@@ -54,7 +54,7 @@ User accounts are created out of band by an administrator, so there is no regist
 
 ## 2. Data Setup
 
-The runner resets the database to this known state before every run, so the results are repeatable. Save the SQL below as `code/tests/seed.sql`. It assumes the `InfrastructureLogging` schema from `Deploy-InfraLogging.mysql.sql` is already deployed.
+The runner resets the database to this known state before every run, so the results are repeatable. Save the SQL below as [`code/tests/seed.sql`](../code/tests/seed.sql). It assumes the `InfrastructureLogging` schema from [`Deploy-InfraLogging.mysql.sql`](../code/database/Deploy-InfraLogging.mysql.sql) is already deployed.
 
 ```sql
 USE InfrastructureLogging;
@@ -288,7 +288,7 @@ Both stages run the same 74 tests with one command each. The `--stage` option se
 ./code/docker/test.sh --save
 ```
 
-The first lines of the output name the stage, the API address, and the code version tested (for example `stage1`), so every saved results file identifies what it tested. Stage 2's settings point at the Laravel app started by `code/stage2/run.sh`. `code/docker/test.sh` runs this same script against the Docker stack: it sets `MYSQL` and `JWT_SECRET` for the containers and keeps each stage's own address, since Docker publishes the same ports. `BASE`, `MYSQL`, and `JWT_SECRET` can override any setting for a single run.
+The first lines of the output name the stage, the API address, and the code version tested (for example `stage1`), so every saved results file identifies what it tested. Stage 2's settings point at the Laravel app started by [`code/stage2/run.sh`](../code/stage2/run.sh). [`code/docker/test.sh`](../code/docker/test.sh) runs this same script against the Docker stack: it sets `MYSQL` and `JWT_SECRET` for the containers and keeps each stage's own address, since Docker publishes the same ports. `BASE`, `MYSQL`, and `JWT_SECRET` can override any setting for a single run.
 
 The exit code is 0 only when all 74 tests pass. If any test fails, the exit code is 1. If a setup problem stops the run (for example MySQL not running or the API unreachable), it exits with code 2 and says why.
 
@@ -296,37 +296,37 @@ The exit code is 0 only when all 74 tests pass. If any test fails, the exit code
 
 ## 6. Results
 
-Record every run here and keep the matching output file in `results/`.
+Record every run here and keep the matching output file in [`results/`](../code/results).
 
 | Date | Stage | Command | Expected | Actual | Output file / notes |
 |---|---|---|---|---|---|
-| 11/17/26| Stage 1 | `./code/tests/acceptance.sh` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | code/results/stage1-2026-11-17.txt |
-| 11/25/26 | Stage 2 | `./code/tests/acceptance.sh --stage 2` | Milestone 1: all 28 E00–E04 tests pass | 28 of 28 E00–E04 pass; 32 passed, 41 failed overall, exit 1 (E05–E12 not built yet) | code/results/stage2-milestone1-2026-11-25.txt (commit dbf6b18) |
-| 11/27/26 | Stage 2 | `./code/tests/acceptance.sh --stage 2` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | code/results/stage2-milestone2-2026-11-27.txt (Milestone 2, commit 761a26e) |
-| 11/27/26 | Stage 2 | `./code/tests/acceptance.sh --stage 2` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | code/results/stage2-2026-11-27.txt (`Run::finish()` refactor, run before commit) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27.txt (Docker Compose stack, commit 0ecf6e4) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-200207.txt (responses moved into Resources, SOLID #3, commit b1ea76f) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-201352.txt (statuses and log levels moved into enums, SOLID #4, commit 02da3e2) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-202017.txt (JSON encoding moved into Format::jsonText, SOLID #5, commit 2e466ad) |
-| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | code/results/stage1-docker-2026-11-27.txt (Stage 1 added to Docker Compose, commit 8e62c35) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-204142.txt (same run, commit 8e62c35) |
-| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage1-docker-2026-11-27-204921.txt ({} kept as sent, new test E08-S2, commit 4f3aefd) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-204924.txt (same run, commit 4f3aefd) |
-| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage1-docker-2026-11-27-212302.txt (Stage 1 unchanged; run with the next row) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-212306.txt (per-status counts built from RunStatus, SOLID #6, commit 54792f9) |
-| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage1-docker-2026-11-27-212525.txt (Stage 1 unchanged; run with the next row) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-212529.txt (date filter moved into one query scope, SOLID #7, commit 60a868a) |
-| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage1-docker-2026-11-27-213731.txt (Stage 1 unchanged; run with the next row) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-213735.txt (ApiError/ApiException dependency cycle removed, SOLID #15, commit d224c4e) |
-| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage1-docker-2026-11-27-214128.txt (Stage 1 unchanged; run with the next row) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-214132.txt (current time read through CarbonImmutable::now(), SOLID #13, commit 65195a6) |
-| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage1-docker-2026-11-27-214419.txt (Stage 1 unchanged; run with the next row) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-214423.txt (token service and hasher injected into AuthController, SOLID #12, commit e16168c) |
-| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage1-docker-2026-11-27-220348.txt (Stage 1 unchanged; run with the next row) |
-| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-27-220352.txt (second SOLID review: ExecutionSummary class, commit 4ad8879, and DateRange object, commit c1a5544) |
-| 11/28/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage1-docker-2026-11-28.txt (PHP 8.5 in Docker, commit 39b09b1) |
-| 11/28/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage2-docker-2026-11-28.txt (PHP 8.5 in Docker, commit 39b09b1) |
-| 11/28/26 | Stage 2 | `./code/tests/acceptance.sh --stage 2` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | code/results/stage2-2026-11-28.txt (Laravel started by `code/stage2/run.sh` with local MySQL, no Docker; current code, commit 67f3576) |
+| 11/17/26| Stage 1 | [`./code/tests/acceptance.sh`](../code/tests/acceptance.sh) | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | [`code/results/stage1-2026-11-17.txt`](../code/results/stage1-2026-11-17.txt) |
+| 11/25/26 | Stage 2 | `./code/tests/acceptance.sh --stage 2` | Milestone 1: all 28 E00–E04 tests pass | 28 of 28 E00–E04 pass; 32 passed, 41 failed overall, exit 1 (E05–E12 not built yet) | [`code/results/stage2-milestone1-2026-11-25.txt`](../code/results/stage2-milestone1-2026-11-25.txt) (commit [`dbf6b18`](https://github.com/ritterpa/csc640/commit/dbf6b18)) |
+| 11/27/26 | Stage 2 | `./code/tests/acceptance.sh --stage 2` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | [`code/results/stage2-milestone2-2026-11-27.txt`](../code/results/stage2-milestone2-2026-11-27.txt) (Milestone 2, commit [`761a26e`](https://github.com/ritterpa/csc640/commit/761a26e)) |
+| 11/27/26 | Stage 2 | `./code/tests/acceptance.sh --stage 2` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | [`code/results/stage2-2026-11-27.txt`](../code/results/stage2-2026-11-27.txt) (`Run::finish()` refactor, run before commit) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27.txt`](../code/results/stage2-docker-2026-11-27.txt) (Docker Compose stack, commit [`0ecf6e4`](https://github.com/ritterpa/csc640/commit/0ecf6e4)) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-200207.txt`](../code/results/stage2-docker-2026-11-27-200207.txt) (responses moved into Resources, SOLID #3, commit [`b1ea76f`](https://github.com/ritterpa/csc640/commit/b1ea76f)) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-201352.txt`](../code/results/stage2-docker-2026-11-27-201352.txt) (statuses and log levels moved into enums, SOLID #4, commit [`02da3e2`](https://github.com/ritterpa/csc640/commit/02da3e2)) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-202017.txt`](../code/results/stage2-docker-2026-11-27-202017.txt) (JSON encoding moved into Format::jsonText, SOLID #5, commit [`2e466ad`](https://github.com/ritterpa/csc640/commit/2e466ad)) |
+| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | [`code/results/stage1-docker-2026-11-27.txt`](../code/results/stage1-docker-2026-11-27.txt) (Stage 1 added to Docker Compose, commit [`8e62c35`](https://github.com/ritterpa/csc640/commit/8e62c35)) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 73 passed, 0 failed, exit 0 | 73 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-204142.txt`](../code/results/stage2-docker-2026-11-27-204142.txt) (same run, commit [`8e62c35`](https://github.com/ritterpa/csc640/commit/8e62c35)) |
+| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage1-docker-2026-11-27-204921.txt`](../code/results/stage1-docker-2026-11-27-204921.txt) ({} kept as sent, new test E08-S2, commit [`4f3aefd`](https://github.com/ritterpa/csc640/commit/4f3aefd)) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-204924.txt`](../code/results/stage2-docker-2026-11-27-204924.txt) (same run, commit [`4f3aefd`](https://github.com/ritterpa/csc640/commit/4f3aefd)) |
+| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage1-docker-2026-11-27-212302.txt`](../code/results/stage1-docker-2026-11-27-212302.txt) (Stage 1 unchanged; run with the next row) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-212306.txt`](../code/results/stage2-docker-2026-11-27-212306.txt) (per-status counts built from RunStatus, SOLID #6, commit [`54792f9`](https://github.com/ritterpa/csc640/commit/54792f9)) |
+| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage1-docker-2026-11-27-212525.txt`](../code/results/stage1-docker-2026-11-27-212525.txt) (Stage 1 unchanged; run with the next row) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-212529.txt`](../code/results/stage2-docker-2026-11-27-212529.txt) (date filter moved into one query scope, SOLID #7, commit [`60a868a`](https://github.com/ritterpa/csc640/commit/60a868a)) |
+| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage1-docker-2026-11-27-213731.txt`](../code/results/stage1-docker-2026-11-27-213731.txt) (Stage 1 unchanged; run with the next row) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-213735.txt`](../code/results/stage2-docker-2026-11-27-213735.txt) (ApiError/ApiException dependency cycle removed, SOLID #15, commit [`d224c4e`](https://github.com/ritterpa/csc640/commit/d224c4e)) |
+| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage1-docker-2026-11-27-214128.txt`](../code/results/stage1-docker-2026-11-27-214128.txt) (Stage 1 unchanged; run with the next row) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-214132.txt`](../code/results/stage2-docker-2026-11-27-214132.txt) (current time read through CarbonImmutable::now(), SOLID #13, commit [`65195a6`](https://github.com/ritterpa/csc640/commit/65195a6)) |
+| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage1-docker-2026-11-27-214419.txt`](../code/results/stage1-docker-2026-11-27-214419.txt) (Stage 1 unchanged; run with the next row) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-214423.txt`](../code/results/stage2-docker-2026-11-27-214423.txt) (token service and hasher injected into AuthController, SOLID #12, commit [`e16168c`](https://github.com/ritterpa/csc640/commit/e16168c)) |
+| 11/27/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage1-docker-2026-11-27-220348.txt`](../code/results/stage1-docker-2026-11-27-220348.txt) (Stage 1 unchanged; run with the next row) |
+| 11/27/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-27-220352.txt`](../code/results/stage2-docker-2026-11-27-220352.txt) (second SOLID review: ExecutionSummary class, commit [`4ad8879`](https://github.com/ritterpa/csc640/commit/4ad8879), and DateRange object, commit [`c1a5544`](https://github.com/ritterpa/csc640/commit/c1a5544)) |
+| 11/28/26 | Stage 1 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage1-docker-2026-11-28.txt`](../code/results/stage1-docker-2026-11-28.txt) (PHP 8.5 in Docker, commit [`39b09b1`](https://github.com/ritterpa/csc640/commit/39b09b1)) |
+| 11/28/26 | Stage 2 (Docker) | `./code/docker/test.sh --save` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage2-docker-2026-11-28.txt`](../code/results/stage2-docker-2026-11-28.txt) (PHP 8.5 in Docker, commit [`39b09b1`](https://github.com/ritterpa/csc640/commit/39b09b1)) |
+| 11/28/26 | Stage 2 | `./code/tests/acceptance.sh --stage 2` | 74 passed, 0 failed, exit 0 | 74 passed, 0 failed, exit 0 | [`code/results/stage2-2026-11-28.txt`](../code/results/stage2-2026-11-28.txt) (Laravel started by [`code/stage2/run.sh`](../code/stage2/run.sh) with local MySQL, no Docker; current code, commit [`67f3576`](https://github.com/ritterpa/csc640/commit/67f3576)) |
 
 ---
 

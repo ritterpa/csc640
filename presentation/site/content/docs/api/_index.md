@@ -70,16 +70,16 @@ The responses were captured from Stage 2 in Docker right after loading this data
 
 | # | Method | Path | Auth |
 |---:|---|---|---|
-| [E00](e00-login) | POST | `/api/v1/auth/login` | Public |
-| [E01](e01-list-scripts) | GET | `/api/v1/scripts` | read |
-| [E02](e02-get-script) | GET | `/api/v1/scripts/{scriptId}` | read |
-| [E03](e03-list-runs) | GET | `/api/v1/runs` | read |
-| [E04](e04-get-run) | GET | `/api/v1/runs/{runId}` | read |
-| [E05](e05-start-run) | POST | `/api/v1/runs` | write |
-| [E06](e06-finish-run) | PATCH | `/api/v1/runs/{runId}` | write |
-| [E07](e07-run-logs) | GET | `/api/v1/runs/{runId}/logs` | read |
-| [E08](e08-add-log) | POST | `/api/v1/runs/{runId}/logs` | write |
-| [E09](e09-run-exceptions) | GET | `/api/v1/runs/{runId}/exceptions` | read |
-| [E10](e10-run-metrics) | GET | `/api/v1/runs/{runId}/metrics` | read |
-| [E11](e11-execution-summary) | GET | `/api/v1/reports/execution-summary` | read |
-| [E12](e12-failing-scripts) | GET | `/api/v1/reports/failing-scripts` | read |
+| [`E00`](e00-login) | POST | `/api/v1/auth/login` | Public |
+| [`E01`](e01-list-scripts) | GET | `/api/v1/scripts` | read |
+| [`E02`](e02-get-script) | GET | `/api/v1/scripts/{scriptId}` | read |
+| [`E03`](e03-list-runs) | GET | `/api/v1/runs` | read |
+| [`E04`](e04-get-run) | GET | `/api/v1/runs/{runId}` | read |
+| [`E05`](e05-start-run) | POST | `/api/v1/runs` | write |
+| [`E06`](e06-finish-run) | PATCH | `/api/v1/runs/{runId}` | write |
+| [`E07`](e07-run-logs) | GET | `/api/v1/runs/{runId}/logs` | read |
+| [`E08`](e08-add-log) | POST | `/api/v1/runs/{runId}/logs` | write |
+| [`E09`](e09-run-exceptions) | GET | `/api/v1/runs/{runId}/exceptions` | read |
+| [`E10`](e10-run-metrics) | GET | `/api/v1/runs/{runId}/metrics` | read |
+| [`E11`](e11-execution-summary) | GET | `/api/v1/reports/execution-summary` | read |
+| [`E12`](e12-failing-scripts) | GET | `/api/v1/reports/failing-scripts` | read |

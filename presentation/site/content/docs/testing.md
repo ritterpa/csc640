@@ -15,11 +15,11 @@ Before testing, the runner resets the database to the seed data in [`code/tests/
 ./code/docker/test.sh --save         # also save code/results/stage<N>-docker-<date>.txt
 ```
 
-`test.sh` runs `setup.sh` first, so it builds and starts the stack if needed. It then restarts Stage 2 so the container serves the current code. Expect `74 passed, 0 failed` for each stage.
+[`test.sh`](https://github.com/ritterpa/csc640/blob/main/code/docker/test.sh) runs [`setup.sh`](https://github.com/ritterpa/csc640/blob/main/code/docker/setup.sh) first, so it builds and starts the stack if needed. It then restarts Stage 2 so the container serves the current code. Expect `74 passed, 0 failed` for each stage.
 
 ## Without Docker
 
-With `run.sh` running in one terminal, run this in a second one:
+With [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh) running in one terminal, run this in a second one:
 
 ```bash
 ./code/tests/acceptance.sh --stage 2 | tee code/results/stage2-$(date +%F).txt
@@ -33,9 +33,9 @@ Every run is saved in [`code/results/`](https://github.com/ritterpa/csc640/tree/
 
 | Stage | How it ran | Result | Output |
 |---|---|---|---|
-| Stage 1 | Docker | 74 passed, 0 failed | [stage1-docker-2026-11-28.txt](https://github.com/ritterpa/csc640/blob/main/code/results/stage1-docker-2026-11-28.txt) |
-| Stage 2 | Docker | 74 passed, 0 failed | [stage2-docker-2026-11-28.txt](https://github.com/ritterpa/csc640/blob/main/code/results/stage2-docker-2026-11-28.txt) |
-| Stage 2 | `run.sh` | 74 passed, 0 failed | [stage2-2026-11-28.txt](https://github.com/ritterpa/csc640/blob/main/code/results/stage2-2026-11-28.txt) |
+| Stage 1 | Docker | 74 passed, 0 failed | [`stage1-docker-2026-11-28.txt`](https://github.com/ritterpa/csc640/blob/main/code/results/stage1-docker-2026-11-28.txt) |
+| Stage 2 | Docker | 74 passed, 0 failed | [`stage2-docker-2026-11-28.txt`](https://github.com/ritterpa/csc640/blob/main/code/results/stage2-docker-2026-11-28.txt) |
+| Stage 2 | [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh) | 74 passed, 0 failed | [`stage2-2026-11-28.txt`](https://github.com/ritterpa/csc640/blob/main/code/results/stage2-2026-11-28.txt) |
 
 {{< callout type="info" >}}
 This site is published by GitHub Actions, but that does not run the API tests. The results above come from running the tests against the API on a development machine.

@@ -19,7 +19,7 @@ style: |
 
 - **Student:** Paul Ritter
 - **Project:** InfraLogging REST API (Option 2)
-- **Repository:** https://github.com/ritterpa/csc640
+- **Repository:** [`https://github.com/ritterpa/csc640`](https://github.com/ritterpa/csc640)
 - **Submitted version:** tag [`stage1`](https://github.com/ritterpa/csc640/tree/stage1)
 
 See `HW4.md` for common requirements and peer review. The criteria below describe Option 2; Option 1 uses the equivalent for its approved project.
@@ -38,7 +38,7 @@ Self-score each row and link to evidence. Full credit requires the stated workin
 
 | Criterion | Points | Earned |
 |---|---:|---|
-| Milestones in `HW4_plan_stage1.md` were completed on or before their planned dates; score = 10 × milestones on time ÷ total milestones | 10 | **10** /10 |
+| Milestones in [`HW4_plan_stage1.md`](https://github.com/ritterpa/csc640/blob/stage1/plan/HW4_plan_stage1.md) were completed on or before their planned dates; score = 10 × milestones on time ÷ total milestones | 10 | **10** /10 |
 | Plan vs Actual dates were recorded and kept up to date throughout, and changes are explained | 10 | **10** /10 |
 | **Total** | **20** | **20** /20 |
 
@@ -51,9 +51,9 @@ Self-score each row and link to evidence. Full credit requires the stated workin
 
 - **Plan:** [`plan/HW4_plan_stage1.md`](https://github.com/ritterpa/csc640/blob/stage1/plan/HW4_plan_stage1.md)
 - **Milestone 1** (planned Nov 14, done **Nov 10**): login, token checks, and endpoints E00–E04 in commit [`87b0c4b`](https://github.com/ritterpa/csc640/tree/87b0c4b7a7bee680657dd504a2809ac1eb9dfc4d). Re-run of that commit: **28 of 28** E00–E04 tests pass ([`stage1-milestone1-2026-11-10.txt`](https://github.com/ritterpa/csc640/blob/stage1/code/results/stage1-milestone1-2026-11-10.txt)).
-- **Milestone 2** (planned Nov 18): all 13 endpoints in commit [`79f1ab8`](https://github.com/ritterpa/csc640/tree/79f1ab8f4f6cd43128d8621eed3d5591879cec11) (Nov 10); re-run of that commit: **73 of 73** pass ([`stage1-milestone2-2026-11-10.txt`](https://github.com/ritterpa/csc640/blob/stage1/code/results/stage1-milestone2-2026-11-10.txt)). Results recorded in `plan/acceptance.md` Nov 18.
-- **Milestone 3** (planned Nov 21): README completed Nov 20 (commit `9a41729`); this evaluation submitted with Part 2.
-- **Steady progress:** 37 commits from Nov 5 to Nov 20 ([commit history](https://github.com/ritterpa/csc640/commits/main)).
+- **Milestone 2** (planned Nov 18): all 13 endpoints in commit [`79f1ab8`](https://github.com/ritterpa/csc640/tree/79f1ab8f4f6cd43128d8621eed3d5591879cec11) (Nov 10); re-run of that commit: **73 of 73** pass ([`stage1-milestone2-2026-11-10.txt`](https://github.com/ritterpa/csc640/blob/stage1/code/results/stage1-milestone2-2026-11-10.txt)). Results recorded in [`plan/acceptance.md`](https://github.com/ritterpa/csc640/blob/stage1/plan/acceptance.md) Nov 18.
+- **Milestone 3** (planned Nov 21): [`README`](https://github.com/ritterpa/csc640/blob/stage1/README.md) completed Nov 20 (commit [`9a41729`](https://github.com/ritterpa/csc640/commit/9a41729)); this evaluation submitted with Part 2.
+- **Steady progress:** 37 commits from Nov 5 to Nov 20 ([`commit history`](https://github.com/ritterpa/csc640/commits/main)).
 
 ---
 
@@ -128,7 +128,7 @@ For Option 1, you earn each row's points by implementing the equivalent feature.
 |---|---:|---|
 | Marp tutorial explains every endpoint's method/path, inputs, outputs, and authentication; submit Markdown and PDF (no minimum page count) | 10 | **10** /10 |
 | Correct successful and failed request/response examples | 5 | **5** /5 |
-| README in the GitHub repository identifies the submitted version and links setup, run, and test instructions that a reviewer can follow | 5 | **5** /5 |
+| [`README`](https://github.com/ritterpa/csc640/blob/stage1/README.md) in the GitHub repository identifies the submitted version and links setup, run, and test instructions that a reviewer can follow | 5 | **5** /5 |
 | **Total** | **20** | **20** /20 |
 
 
@@ -140,15 +140,15 @@ For Option 1, you earn each row's points by implementing the equivalent feature.
 
 - **Tutorial:** [`stage1-tutorial.md`](https://github.com/ritterpa/csc640/blob/stage1/presentation/stage1-tutorial.md) and [`stage1-tutorial.pdf`](https://github.com/ritterpa/csc640/blob/stage1/presentation/stage1-tutorial.pdf): 47 slides covering every endpoint's method/path, inputs, outputs, and authentication.
 - **Examples:** a success and a failure example for all 13 endpoints (26 total), each a real `curl` request and response captured from the running API.
-- **README:** [`README.md`](https://github.com/ritterpa/csc640/blob/stage1/README.md) takes a fresh WSL machine from package installation through [`setup-database.sh`](https://github.com/ritterpa/csc640/blob/stage1/code/database/setup-database.sh), [`setup-nginx.sh`](https://github.com/ritterpa/csc640/blob/stage1/code/nginx/setup-nginx.sh), and [`acceptance.sh`](https://github.com/ritterpa/csc640/blob/stage1/code/tests/acceptance.sh) to the browser. Following it on a fresh clone, as a regular user, passed **73 of 73** tests.
-- **Submitted version:** tag [`stage1`](https://github.com/ritterpa/csc640/tree/stage1), named in the README's status table.
+- **[`README`](https://github.com/ritterpa/csc640/blob/stage1/README.md):** [`README.md`](https://github.com/ritterpa/csc640/blob/stage1/README.md) takes a fresh WSL machine from package installation through [`setup-database.sh`](https://github.com/ritterpa/csc640/blob/stage1/code/database/setup-database.sh), [`setup-nginx.sh`](https://github.com/ritterpa/csc640/blob/stage1/code/nginx/setup-nginx.sh), and [`acceptance.sh`](https://github.com/ritterpa/csc640/blob/stage1/code/tests/acceptance.sh) to the browser. Following it on a fresh clone, as a regular user, passed **73 of 73** tests.
+- **Submitted version:** tag [`stage1`](https://github.com/ritterpa/csc640/tree/stage1), named in the [`README`](https://github.com/ritterpa/csc640/blob/stage1/README.md)'s status table.
 ---
 
 <!-- _class: small -->
 
 ## Final Checks
 
-- [x] My HW1 GitHub repository has `code/`, `presentation/`, and `plan/`, with `acceptance.md`, tests/results, and README.
+- [x] My HW1 GitHub repository has [`code/`](https://github.com/ritterpa/csc640/tree/stage1/code), [`presentation/`](https://github.com/ritterpa/csc640/tree/stage1/presentation), and [`plan/`](https://github.com/ritterpa/csc640/tree/stage1/plan), with [`acceptance.md`](https://github.com/ritterpa/csc640/blob/stage1/plan/acceptance.md), tests/results, and [`README`](https://github.com/ritterpa/csc640/blob/stage1/README.md).
 - [x] Published source and documentation on GitHub; the link is on my HW1 Canvas progress page. 
 - [x] Cited reused work (lecture slides by file name and page) and AI assistance; I can explain my implementation and tests. 
 - [x] I will submit `peer-review.md` (from `peer-review-example.md`) on Canvas (HW4 Part 2 Peer Review).
