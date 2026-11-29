@@ -336,6 +336,9 @@ Claude Code did the following in Stage 2:
   - updating the GitHub Actions workflow that publishes the site.
 - Drafting [`presentation/comparison.md`](presentation/comparison.md).
 - Drafting [`plan/stage2_evaluation.md`](plan/stage2_evaluation.md): the SOLID review, and the graded sections with their evidence.
+- Fixing the slides that overflowed in Marp, after I checked every deck by hand: the Milestone 1 comment in the Stage 2 plan, and the evaluation's "Left As Is" SOLID table, now split across two slides.
+- Closing out Milestone 4: the actual dates in [`plan/HW4_plan_stage2.md`](plan/HW4_plan_stage2.md) and the schedule evidence in [`plan/stage2_evaluation.md`](plan/stage2_evaluation.md), and marking Stage 2 complete in this README.
+- Linking the documentation: every file name, folder, commit hash, tag, and URL in the Markdown files is now a link (including the ASE 230 material), with the link text in code style for a consistent look.
 - Drafting updates to my Canvas project and progress pages.
 
 I reviewed all AI-generated material and am responsible for it, and I can explain how the code and tests work.
