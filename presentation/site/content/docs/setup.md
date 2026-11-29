@@ -40,6 +40,7 @@ This creates `.env` at the repository root with random passwords and secrets (it
 ### Use it
 
 - Stage 1 web pages and API: [`http://localhost:8180/`](http://localhost:8180/)
+- Stage 2 web pages: [`http://localhost:8181/`](http://localhost:8181/) (the same pages as Stage 1, copied from [`code/stage1/public`](https://github.com/ritterpa/csc640/tree/main/code/stage1/public) at startup, so they call Stage 2's API)
 - Stage 2 API: [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1)
 - Run the tests: see [`Testing`](../testing).
 - Stop the stack: `docker compose down`

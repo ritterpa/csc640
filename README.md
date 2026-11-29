@@ -360,5 +360,8 @@ Claude Code did the following in Stage 2:
 - Linking the documentation: every file name, folder, commit hash, tag, and URL in the Markdown files is now a link (including the ASE 230 material), with the link text in code style for a consistent look.
 - Drafting updates to my Canvas project and progress pages.
 - Planning and writing the Stage 2 unit tests in [`code/stage2/src/tests/Unit/`](code/stage2/src/tests/Unit/) (69 tests), and running them from [`code/docker/test.sh`](code/docker/test.sh). Claude Code also checked that a failing unit test makes [`test.sh`](code/docker/test.sh) fail.
+- Making Docker the clearly recommended way to run the project, in this README and the tutorial site ([`9b2602b`](https://github.com/ritterpa/csc640/commit/9b2602b)).
+- Finding why [`setup.sh`](code/docker/setup.sh) gave "permission denied" in a fresh Ubuntu clone (it and [`test.sh`](code/docker/test.sh) were committed without the executable bit, which WSL's `/mnt/c` hides) and fixing it ([`a795145`](https://github.com/ritterpa/csc640/commit/a795145)).
+- Serving the [web pages](#web-pages) from Stage 2 as well: [`routes/web.php`](code/stage2/src/routes/web.php) serves `index.html` at `/`, and [`run.sh`](code/stage2/run.sh) and the Docker [`entrypoint.sh`](code/docker/app/entrypoint.sh) copy the pages from [`code/stage1/public`](code/stage1/public) at startup ([`4ace33a`](https://github.com/ritterpa/csc640/commit/4ace33a)).
 
 I reviewed all AI-generated material and am responsible for it, and I can explain how the code and tests work.
