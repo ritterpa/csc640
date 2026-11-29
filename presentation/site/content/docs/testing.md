@@ -45,8 +45,9 @@ Every run is saved in [`code/results/`](https://github.com/ritterpa/csc640/tree/
 
 | Stage | How it ran | Result | Output |
 |---|---|---|---|
-| Stage 1 | Docker | 74 passed, 0 failed | [`stage1-docker-2026-11-28.txt`](https://github.com/ritterpa/csc640/blob/main/code/results/stage1-docker-2026-11-28.txt) |
-| Stage 2 | Docker | 74 passed, 0 failed | [`stage2-docker-2026-11-28.txt`](https://github.com/ritterpa/csc640/blob/main/code/results/stage2-docker-2026-11-28.txt) |
+| Stage 1 | Docker | 74 passed, 0 failed | [`stage1-docker-2026-11-29.txt`](https://github.com/ritterpa/csc640/blob/main/code/results/stage1-docker-2026-11-29.txt) |
+| Stage 2 | Docker | 74 passed, 0 failed | [`stage2-docker-2026-11-29.txt`](https://github.com/ritterpa/csc640/blob/main/code/results/stage2-docker-2026-11-29.txt) |
+| Stage 2 | Docker, unit tests | 70 passed | [`stage2-unit-2026-11-29.txt`](https://github.com/ritterpa/csc640/blob/main/code/results/stage2-unit-2026-11-29.txt) |
 | Stage 2 | [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh) | 74 passed, 0 failed | [`stage2-2026-11-28.txt`](https://github.com/ritterpa/csc640/blob/main/code/results/stage2-2026-11-28.txt) |
 
 {{< callout type="info" >}}

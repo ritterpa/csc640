@@ -1,0 +1,95 @@
+Unit tests: Stage 2 (Laravel, in Docker): php artisan test --testsuite=Unit
+Code version: stage2-2-g992c907; run 2026-11-29 11:57:26
+----
+
+   PASS  Tests\Unit\Enums\RunStatusTest
+  ✓ the cases and their order match the api
+  ✓ only running is not final
+  ✓ finals lists the finished statuses in order
+  ✓ count fields match stage 1
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Unit\Http\RequireScopeTest
+  ✓ a granted scope passes the request on
+  ✓ extra spaces between scopes are ignored
+  ✓ a missing scope is a 403
+  ✓ a scope must match a whole word
+  ✓ no user is a 403
+
+   PASS  Tests\Unit\Support\ApiErrorTest
+  ✓ an authentication failure is a 401 with a bearer challenge           0.06s  
+  ✓ a wrong method is a 405 that keeps only the allow header
+  ✓ an unknown path is a 404
+  ✓ another http error keeps its status
+  ✓ an unexpected error hides its message unless debugging
+  ✓ messages keep slashes unescaped
+  ✓ api exception factories
+  ✓ api exception renders the envelope
+
+   PASS  Tests\Unit\Support\ApiInputTest
+  ✓ validate returns the validated values                                0.01s  
+  ✓ validate turns the first failure into a 400
+  ✓ json object rejects invalid json
+  ✓ json object rejects an empty body
+  ✓ json object rejects a list or a scalar
+  ✓ json object accepts objects
+  ✓ json value keeps objects as objects
+  ✓ guid is lowercased
+  ✓ guid rejects other values
+  ✓ positive int accepts numeric strings
+  ✓ positive int rejects zero too large and non numbers
+  ✓ paging defaults
+  ✓ paging rejects out of range values
+
+   PASS  Tests\Unit\Support\DateInputTest
+  ✓ parses a utc timestamp with milliseconds
+  ✓ converts an offset timestamp to utc
+  ✓ parses a plain date as midnight utc when allowed
+  ✓ rejects a plain date when only timestamps are allowed
+  ✓ rejects invalid values with a 400 with data set "relative word"
+  ✓ rejects invalid values with a 400 with data set "impossible date"
+  ✓ rejects invalid values with a 400 with data set "impossible timestamp"
+  ✓ rejects invalid values with a 400 with data set "no time zone"
+  ✓ rejects invalid values with a 400 with data set "empty string"
+  ✓ rejects invalid values with a 400 with data set "number"
+  ✓ rejects invalid values with a 400 with data set "null"
+  ✓ rejects invalid values with a 400 with data set "array"
+  ✓ range without from or to is open on both ends
+  ✓ range rejects from after to
+  ✓ range allows from and to on the same date
+  ✓ db formats a datetime3 value in utc
+
+   PASS  Tests\Unit\Support\DateRangeTest
+  ✓ a date only to ends at the next midnight exclusive
+  ✓ a timestamp to is kept and inclusive
+  ✓ an open range never starts after its end
+  ✓ equal ends are empty only when the end is exclusive
+  ✓ from after a timestamp to starts after the end
+
+   PASS  Tests\Unit\Support\FormatTest
+  ✓ timestamp from a database string
+  ✓ timestamp from a date with an offset is converted to utc
+  ✓ timestamp of null is null
+  ✓ json keeps an empty object as an object
+  ✓ json keeps number keys as an object
+  ✓ json keeps lists as lists and null as null
+  ✓ json text does not escape slashes or unicode
+  ✓ json text stores an empty object as braces
+  ✓ json text of null is null
+  ✓ int or null
+
+   PASS  Tests\Unit\Support\JwtTokensTest
+  ✓ an issued token is accepted with its user and scope
+  ✓ a token lives for the configured ttl
+  ✓ an expired token is rejected
+  ✓ a token signed with another secret is rejected
+  ✓ an unsigned alg none token is rejected
+  ✓ a token missing a required claim is rejected
+  ✓ a request without a bearer token has no user
+  ✓ a missing secret is a server error not a rejected token
+
+  Tests:    70 passed (165 assertions)
+  Duration: 0.22s
+
