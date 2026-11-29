@@ -43,6 +43,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"   # code/stage2
 SOURCE_DIR="$HERE/src"          # this project's Laravel files (committed)
 TARGET_DIR="$HERE/api"          # the generated Laravel project (not committed)
+PAGES_DIR="$HERE/../stage1/public"  # Stage 1's web pages, also served by Stage 2
 LARAVEL_VERSION="${LARAVEL_VERSION:-^13.0}"
 JWT_PACKAGE="firebase/php-jwt:^7.1"
 DB_NAME="InfrastructureLogging"
@@ -158,6 +159,10 @@ ok ".env is configured (database, JWT_SECRET, APP_KEY)."
 # ---------------------------------------------------------------------------
 step "5. Project files ($SOURCE_DIR -> $TARGET_DIR)"
 cp -R "$SOURCE_DIR/." "$TARGET_DIR/"
+# Stage 1's web pages, served at / (see src/routes/web.php). Only the pages:
+# Stage 1's public/index.php would replace Laravel's.
+cp "$PAGES_DIR/index.html" "$TARGET_DIR/public/"
+cp -R "$PAGES_DIR/assets" "$TARGET_DIR/public/"
 php artisan config:clear >/dev/null
 php artisan route:clear >/dev/null
 ok "Copied $(cd "$SOURCE_DIR" && find . -type f | wc -l) files."

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 CSC 640 course project: a REST API (JSON, JWT bearer tokens) over an existing MySQL database of PowerShell script logs (`InfrastructureLogging`: script catalog, runs, log entries, exceptions, metrics). The same 13 endpoints under `/api/v1` are built twice, and both builds must pass the **same 74 acceptance tests unchanged**:
 
-- **Stage 1** (`code/stage1`, complete, tag `stage1`): raw PHP + PDO behind NGINX/php-fpm, port 8180. Also serves the HTML/JS front end (`public/index.html`, `public/assets/`).
+- **Stage 1** (`code/stage1`, complete, tag `stage1`): raw PHP + PDO behind NGINX/php-fpm, port 8180. Also serves the HTML/JS front end (`public/index.html`, `public/assets/`). Stage 2 serves the same files: `run.sh` and the Docker entrypoint copy them into Laravel's `public/`, and `src/routes/web.php` serves `index.html` at `/`. Edit them only in `code/stage1/public`.
 - **Stage 2** (`code/stage2`, complete, tag `stage2`): Laravel 13 + Eloquent, run with `php artisan serve` on port 8181. The milestones and dates are in `plan/HW4_plan_stage2.md`. The Hugo docs site (`presentation/site`) is published by `.github/workflows/hugo.yml`.
 
 The full API contract (fields, status codes, error format) is `plan/acceptance.md`; the README has the endpoint table.

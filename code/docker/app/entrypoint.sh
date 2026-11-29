@@ -20,6 +20,10 @@ done
 umask 022
 
 cp -R /src/. /app/
+# Stage 1's web pages, served at / (see src/routes/web.php). Only the pages:
+# Stage 1's public/index.php would replace Laravel's.
+cp /stage1-public/index.html public/
+cp -R /stage1-public/assets public/
 php artisan config:clear >/dev/null
 php artisan route:clear >/dev/null
 

@@ -107,7 +107,7 @@ Docker Compose runs MySQL, Stage 1, and Stage 2 together ([`docker-compose.yml`]
    ```
    Verify that each stage shows 74 passed and 0 failed. Add `--stage 1` or `--stage 2` to test one stage, and `--save` to save the results in [`code/results/`](code/results/).
 
-5. Open Stage 1's web pages at [`http://localhost:8180/`](http://localhost:8180/). Stage 2's API is at [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1).
+5. Open the [web pages](#web-pages) on Stage 1 at [`http://localhost:8180/`](http://localhost:8180/) or on Stage 2 at [`http://localhost:8181/`](http://localhost:8181/). Stage 1's API is at [`http://localhost:8180/api/v1`](http://localhost:8180/api/v1), and Stage 2's at [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1).
 
 6. Stop the stack when done:
    ```bash
@@ -154,7 +154,7 @@ Docker Compose runs MySQL, Stage 1, and Stage 2 together ([`docker-compose.yml`]
    ```
    Verify that all 74 tests passed and that 0 failed.
 
-The API is at [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1). Stage 1 can keep running on port 8180 at the same time.
+The API is at [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1), and the [web pages](#web-pages) at [`http://localhost:8181/`](http://localhost:8181/). Stage 1 can keep running on port 8180 at the same time.
 
 ## Setup (Stage 1)
 
@@ -208,7 +208,7 @@ The API is at [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1). St
 
 ## Web Pages
 
-Open the server's address in a browser (for example [`http://localhost:8180/`](http://localhost:8180/)) and sign in with an API account. The pages call the same REST API as the tests:
+Open either stage's address in a browser ([`http://localhost:8180/`](http://localhost:8180/) for Stage 1, [`http://localhost:8181/`](http://localhost:8181/) for Stage 2) and sign in with an API account. The pages call the same REST API as the tests, on the server that served them:
 
 - **Runs:** run history with filters by script, status, and date, plus paging.
 - **Run details:** run information, then the run's logs (as a console transcript, filterable by level), exceptions, and metrics.
@@ -216,7 +216,7 @@ Open the server's address in a browser (for example [`http://localhost:8180/`](h
 - **Reports:** the execution summary and the scripts with the most failures, filterable by date and team.
 - **Start a run, finish a run, and add a log entry:** shown only to accounts with write scope.
 
-The pages are plain HTML, CSS, and JavaScript in [`code/stage1/public`](code/stage1/public) ([`index.html`](code/stage1/public/index.html) and [`assets/`](code/stage1/public/assets)), with no build step. The sign-in token is kept in the browser tab's session storage and cleared when the tab closes.
+The pages are plain HTML, CSS, and JavaScript in [`code/stage1/public`](code/stage1/public) ([`index.html`](code/stage1/public/index.html) and [`assets/`](code/stage1/public/assets)), with no build step. Stage 2 serves the same files: [`run.sh`](code/stage2/run.sh) and the Docker [`entrypoint.sh`](code/docker/app/entrypoint.sh) copy them into Laravel's `public/`, and [`routes/web.php`](code/stage2/src/routes/web.php) serves `index.html` at `/`. Because the pages call the API at the relative path `/api/v1`, they use whichever stage served them. The sign-in token is kept in the browser tab's session storage and cleared when the tab closes.
 
 ## Running the Acceptance Tests
 

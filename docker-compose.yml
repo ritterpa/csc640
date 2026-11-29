@@ -67,6 +67,8 @@ services:
     volumes:
       # The project's own files, copied over the Laravel project at start.
       - ./code/stage2/src:/src:ro
+      # Stage 1's web pages, copied into public/ at start (Stage 2 serves them too).
+      - ./code/stage1/public:/stage1-public:ro
     healthcheck:
       test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8181/up') === false ? 1 : 0);"]
       interval: 3s
