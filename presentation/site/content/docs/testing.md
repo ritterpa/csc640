@@ -13,9 +13,10 @@ Before testing, the runner resets the database to the seed data in [`code/tests/
 ./code/docker/test.sh                # both stages
 ./code/docker/test.sh --stage 2      # Stage 2 only
 ./code/docker/test.sh --save         # also save code/results/stage<N>-docker-<date>.txt
+                                     # and code/results/stage2-unit-<date>.txt
 ```
 
-[`test.sh`](https://github.com/ritterpa/csc640/blob/main/code/docker/test.sh) runs [`setup.sh`](https://github.com/ritterpa/csc640/blob/main/code/docker/setup.sh) first, so it builds and starts the stack if needed. It then restarts Stage 2 so the container serves the current code. Expect `74 passed, 0 failed` for each stage.
+[`test.sh`](https://github.com/ritterpa/csc640/blob/main/code/docker/test.sh) runs [`setup.sh`](https://github.com/ritterpa/csc640/blob/main/code/docker/setup.sh) first, so it builds and starts the stack if needed. It then restarts Stage 2 so the container serves the current code, runs the Stage 2 unit tests (below) when Stage 2 is tested, and then the acceptance tests. Expect `74 passed, 0 failed` for each stage.
 
 ## Without Docker
 
@@ -26,6 +27,17 @@ With [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh)
 ```
 
 The first lines of the output name the stage, its address, and the code version (Git commit) tested.
+
+## Unit tests (Stage 2)
+
+Stage 2 also has PHPUnit unit tests in [`code/stage2/src/tests/Unit/`](https://github.com/ritterpa/csc640/tree/main/code/stage2/src/tests/Unit). They test the helpers on their own, without a server or database: strict date parsing and the rule that a date-only `to` includes the whole day, timestamps and JSON values in Stage 1's format (an empty object stays `{}`), the JWT checks (expired, wrong secret, `alg: none`, missing claims), the error envelope, input validation, and the scope check.
+
+```bash
+docker compose exec -T app php artisan test --testsuite=Unit       # in Docker
+cd code/stage2/api && php artisan test --testsuite=Unit            # without Docker, after run.sh
+```
+
+The code that needs the database (starting and finishing runs, the reports, the controllers) is covered by the acceptance tests.
 
 ## Results
 

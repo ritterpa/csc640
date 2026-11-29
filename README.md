@@ -217,12 +217,23 @@ The same 74 tests run against both stages. The runner resets the database to kno
 ```bash
 ./code/tests/acceptance.sh | tee code/results/stage1-$(date +%F).txt              # Stage 1 (default)
 ./code/tests/acceptance.sh --stage 2 | tee code/results/stage2-$(date +%F).txt    # Stage 2 (Laravel, started by run.sh)
-./code/docker/test.sh --save                                                      # both stages in Docker
+./code/docker/test.sh --save                                                      # both stages in Docker, plus the Stage 2 unit tests
 ```
 
 Each stage's settings (API address, `.env` file, database command) are at the top of [`code/tests/acceptance.sh`](code/tests/acceptance.sh); [`code/docker/test.sh`](code/docker/test.sh) runs the same script against the containers. The output starts by naming the stage and code version tested.
 
 The results of each run are recorded in the Results section of [`acceptance.md`](plan/acceptance.md).
+
+### Unit Tests (Stage 2)
+
+The Stage 2 helpers also have PHPUnit unit tests, in [`code/stage2/src/tests/Unit/`](code/stage2/src/tests/Unit/). They check the rules the acceptance tests reach only through HTTP: date parsing and the date-only `to` rule, JSON objects kept as objects, the JWT checks, the error format, input validation, and the scope check. They need no database and run in under a second. [`code/docker/test.sh`](code/docker/test.sh) runs them before the acceptance tests whenever Stage 2 is tested; `--save` writes their output to `code/results/stage2-unit-<date>.txt`. To run only the unit tests:
+
+```bash
+docker compose exec -T app php artisan test --testsuite=Unit       # in Docker
+cd code/stage2/api && php artisan test --testsuite=Unit            # without Docker, after run.sh
+```
+
+Code that needs the database (starting and finishing runs, the reports, the controllers) is covered by the acceptance tests instead.
 
 ## Documentation Site
 
@@ -340,5 +351,6 @@ Claude Code did the following in Stage 2:
 - Closing out Milestone 4: the actual dates in [`plan/HW4_plan_stage2.md`](plan/HW4_plan_stage2.md) and the schedule evidence in [`plan/stage2_evaluation.md`](plan/stage2_evaluation.md), and marking Stage 2 complete in this README.
 - Linking the documentation: every file name, folder, commit hash, tag, and URL in the Markdown files is now a link (including the ASE 230 material), with the link text in code style for a consistent look.
 - Drafting updates to my Canvas project and progress pages.
+- Planning and writing the Stage 2 unit tests in [`code/stage2/src/tests/Unit/`](code/stage2/src/tests/Unit/) (69 tests), and running them from [`code/docker/test.sh`](code/docker/test.sh). Claude Code also checked that a failing unit test makes [`test.sh`](code/docker/test.sh) fail.
 
 I reviewed all AI-generated material and am responsible for it, and I can explain how the code and tests work.
