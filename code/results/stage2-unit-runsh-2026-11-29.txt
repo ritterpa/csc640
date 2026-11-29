@@ -1,0 +1,92 @@
+
+   PASS  Tests\Unit\Enums\RunStatusTest
+  ✓ the cases and their order match the api                              0.01s  
+  ✓ only running is not final
+  ✓ finals lists the finished statuses in order
+  ✓ count fields match stage 1
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                                    0.08s  
+
+   PASS  Tests\Unit\Http\RequireScopeTest
+  ✓ a granted scope passes the request on                                0.19s  
+  ✓ extra spaces between scopes are ignored
+  ✓ a missing scope is a 403                                             0.01s  
+  ✓ a scope must match a whole word
+  ✓ no user is a 403
+
+   PASS  Tests\Unit\Support\ApiErrorTest
+  ✓ an authentication failure is a 401 with a bearer challenge           3.67s  
+  ✓ a wrong method is a 405 that keeps only the allow header             0.19s  
+  ✓ an unknown path is a 404                                             0.18s  
+  ✓ another http error keeps its status                                  0.17s  
+  ✓ an unexpected error hides its message unless debugging               0.17s  
+  ✓ messages keep slashes unescaped                                      0.18s  
+  ✓ api exception factories                                              0.18s  
+  ✓ api exception renders the envelope                                   0.18s  
+
+   PASS  Tests\Unit\Support\ApiInputTest
+  ✓ validate returns the validated values                                0.28s  
+  ✓ validate turns the first failure into a 400                          0.20s  
+  ✓ json object rejects invalid json                                     0.17s  
+  ✓ json object rejects an empty body                                    0.17s  
+  ✓ json object rejects a list or a scalar                               0.18s  
+  ✓ json object accepts objects                                          0.18s  
+  ✓ json value keeps objects as objects                                  0.19s  
+  ✓ guid is lowercased                                                   0.18s  
+  ✓ guid rejects other values                                            0.18s  
+  ✓ positive int accepts numeric strings                                 0.22s  
+  ✓ positive int rejects zero too large and non numbers                  0.19s  
+  ✓ paging defaults                                                      0.19s  
+  ✓ paging rejects out of range values                                   0.19s  
+
+   PASS  Tests\Unit\Support\DateInputTest
+  ✓ parses a utc timestamp with milliseconds                             0.01s  
+  ✓ converts an offset timestamp to utc
+  ✓ parses a plain date as midnight utc when allowed
+  ✓ rejects a plain date when only timestamps are allowed
+  ✓ rejects invalid values with a 400 with data set "relative word"
+  ✓ rejects invalid values with a 400 with data set "impossible date"
+  ✓ rejects invalid values with a 400 with data set "impossible timestamp"
+  ✓ rejects invalid values with a 400 with data set "no time zone"
+  ✓ rejects invalid values with a 400 with data set "empty string"
+  ✓ rejects invalid values with a 400 with data set "number"
+  ✓ rejects invalid values with a 400 with data set "null"
+  ✓ rejects invalid values with a 400 with data set "array"
+  ✓ range without from or to is open on both ends                        0.01s  
+  ✓ range rejects from after to
+  ✓ range allows from and to on the same date
+  ✓ db formats a datetime3 value in utc
+
+   PASS  Tests\Unit\Support\DateRangeTest
+  ✓ a date only to ends at the next midnight exclusive
+  ✓ a timestamp to is kept and inclusive
+  ✓ an open range never starts after its end
+  ✓ equal ends are empty only when the end is exclusive
+  ✓ from after a timestamp to starts after the end
+
+   PASS  Tests\Unit\Support\FormatTest
+  ✓ timestamp from a database string                                     0.01s  
+  ✓ timestamp from a date with an offset is converted to utc
+  ✓ timestamp of null is null
+  ✓ json keeps an empty object as an object
+  ✓ json keeps number keys as an object
+  ✓ json keeps lists as lists and null as null
+  ✓ json text does not escape slashes or unicode
+  ✓ json text stores an empty object as braces
+  ✓ json text of null is null
+  ✓ int or null
+
+   PASS  Tests\Unit\Support\JwtTokensTest
+  ✓ an issued token is accepted with its user and scope                  0.03s  
+  ✓ a token lives for the configured ttl
+  ✓ an expired token is rejected                                         0.02s  
+  ✓ a token signed with another secret is rejected                       0.01s  
+  ✓ an unsigned alg none token is rejected
+  ✓ a token missing a required claim is rejected
+  ✓ a request without a bearer token has no user
+  ✓ a missing secret is a server error not a rejected token
+
+  Tests:    70 passed (165 assertions)
+  Duration: 14.85s
+
