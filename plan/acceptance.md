@@ -278,14 +278,14 @@ Every endpoint except the login endpoint is protected. The success cases in Sect
 Both stages run the same 74 tests with one command each. The `--stage` option selects the stage's settings (API address, `.env` file, and database command), which are listed at the top of the runner:
 
 ```bash
-# Stage 1 (raw PHP + MySQL behind NGINX); --stage 1 is the default
-./code/tests/acceptance.sh | tee code/results/stage1-$(date +%F).txt
+# Recommended: both stages in Docker (builds and starts the stack, runs the Stage 2 unit tests, then the tests per stage)
+./code/docker/test.sh --save
 
-# Stage 2 (Laravel)
+# Without Docker: Stage 2 (Laravel, started by run.sh)
 ./code/tests/acceptance.sh --stage 2 | tee code/results/stage2-$(date +%F).txt
 
-# Both stages in Docker (builds and starts the stack, then runs the tests per stage)
-./code/docker/test.sh --save
+# Without Docker: Stage 1 (raw PHP + MySQL behind NGINX); --stage 1 is the default
+./code/tests/acceptance.sh | tee code/results/stage1-$(date +%F).txt
 ```
 
 The first lines of the output name the stage, the API address, and the code version tested (for example `stage1`), so every saved results file identifies what it tested. Stage 2's settings point at the Laravel app started by [`code/stage2/run.sh`](../code/stage2/run.sh). [`code/docker/test.sh`](../code/docker/test.sh) runs this same script against the Docker stack: it sets `MYSQL` and `JWT_SECRET` for the containers and keeps each stage's own address, since Docker publishes the same ports. `BASE`, `MYSQL`, and `JWT_SECRET` can override any setting for a single run.
@@ -359,7 +359,9 @@ DIR="$(cd "$(dirname "$0")" && pwd)"   # code/tests
 CODE="$(cd "$DIR/.." && pwd)"          # code
 
 # ---- Per-stage settings ----
-# Stage 2 runs from code/stage2/run.sh; its Docker settings come in Part 3.
+# Defaults for a stage running without Docker. code/docker/test.sh (the
+# recommended way) runs this same script against the Docker stack: it sets
+# MYSQL and JWT_SECRET and keeps these addresses, which Docker publishes too.
 stage_settings() {
   case "$1" in
     1)
@@ -373,7 +375,7 @@ stage_settings() {
       STAGE_NAME="Stage 2 (Laravel)"
       STAGE_BASE="http://localhost:8181"
       STAGE_ENV="$CODE/stage2/api/.env"   # the Laravel project created by code/stage2/run.sh
-      STAGE_MYSQL=""        # for Docker, e.g.: docker compose exec -T db mysql -uroot -p<password>
+      STAGE_MYSQL=""        # empty = detect: mysql, else sudo mysql (test.sh sets MYSQL for Docker)
       STAGE_SETUP="./code/stage2/run.sh"
       ;;
     *) return 1 ;;

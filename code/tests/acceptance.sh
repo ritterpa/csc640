@@ -20,7 +20,9 @@ DIR="$(cd "$(dirname "$0")" && pwd)"   # code/tests
 CODE="$(cd "$DIR/.." && pwd)"          # code
 
 # ---- Per-stage settings ----
-# Stage 2 runs from code/stage2/run.sh; its Docker settings come in Part 3.
+# Defaults for a stage running without Docker. code/docker/test.sh (the
+# recommended way) runs this same script against the Docker stack: it sets
+# MYSQL and JWT_SECRET and keeps these addresses, which Docker publishes too.
 stage_settings() {
   case "$1" in
     1)
@@ -34,7 +36,7 @@ stage_settings() {
       STAGE_NAME="Stage 2 (Laravel)"
       STAGE_BASE="http://localhost:8181"
       STAGE_ENV="$CODE/stage2/api/.env"   # the Laravel project created by code/stage2/run.sh
-      STAGE_MYSQL=""        # for Docker, e.g.: docker compose exec -T db mysql -uroot -p<password>
+      STAGE_MYSQL=""        # empty = detect: mysql, else sudo mysql (test.sh sets MYSQL for Docker)
       STAGE_SETUP="./code/stage2/run.sh"
       ;;
     *) return 1 ;;

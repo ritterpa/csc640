@@ -7,7 +7,7 @@ Stage 2 rebuilds Stage 1's API in Laravel with the same contract. This page foll
 
 ## Only the project's own files are committed
 
-[`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh) (and the Docker image) creates a fresh Laravel project, then copies [`code/stage2/src/`](https://github.com/ritterpa/csc640/tree/main/code/stage2/src) over it. The repository therefore holds only the files written for this project, such as routes, controllers, models, and support classes, and none of Laravel's generated skeleton or `vendor/`.
+The Docker image (or [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh), without Docker) creates a fresh Laravel project, then copies [`code/stage2/src/`](https://github.com/ritterpa/csc640/tree/main/code/stage2/src) over it. The repository therefore holds only the files written for this project, such as routes, controllers, models, and support classes, and none of Laravel's generated skeleton or `vendor/`.
 
 ```text
 code/stage2/src/

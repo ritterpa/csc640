@@ -28,8 +28,8 @@ layout: hextra-home
     link="docs/api"
   >}}
   {{< hextra/feature-card
-    title="Run it your way"
-    subtitle="Start Laravel with run.sh, or run both stages and MySQL with one Docker Compose command."
+    title="Run it with Docker"
+    subtitle="One Docker Compose command runs both stages and MySQL (recommended), or start Laravel on its own with run.sh."
     link="docs/setup"
   >}}
   {{< hextra/feature-card

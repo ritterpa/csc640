@@ -3,9 +3,9 @@ title: Setup
 weight: 2
 ---
 
-There are two ways to run Stage 2: start Laravel directly with [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh), or run both stages and MySQL in Docker. Both use Ubuntu in WSL and pass the same 74 tests. They use the same ports (3306, 8180, 8181), so run only one at a time.
+**Docker is the recommended way to run Stage 2.** One command starts MySQL, Stage 1, and Stage 2, and one more runs every test against both stages. The alternative, starting Laravel directly with [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh), installs PHP, Composer, and MySQL on your machine instead. Both use Ubuntu in WSL and pass the same 74 tests. They use the same ports (3306, 8180, 8181), so run only one at a time.
 
-## Option A: Docker (both stages)
+## Option A: Docker (recommended)
 
 Docker Compose runs MySQL, Stage 1, and Stage 2 together from [`docker-compose.yml`](https://github.com/ritterpa/csc640/blob/main/docker-compose.yml). No PHP, MySQL server, or NGINX is needed on your machine. The database lives in memory, so it starts empty each time, and the tests load their own data.
 
@@ -46,7 +46,7 @@ This creates `.env` at the repository root with random passwords and secrets (it
 
 {{% /steps %}}
 
-## Option B: Laravel with `run.sh`
+## Option B: Laravel with `run.sh` (without Docker)
 
 [`code/stage2/run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh) is adapted from the ASE 230 script [`run1-5.sh`](https://github.com/nkuase/ase230/blob/main/module2/code/1_Laravel/5.%20Bearer%20Token%20APIs/run1-5.sh). It does the following:
 

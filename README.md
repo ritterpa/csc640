@@ -15,6 +15,8 @@ The project is built in two stages that pass the same acceptance tests:
 
 **Submitted versions:** tag [`stage1`](https://github.com/ritterpa/csc640/tree/stage1) (Stage 1) and tag [`stage2`](https://github.com/ritterpa/csc640/tree/stage2) (Stage 2). To review exactly one of them, run `git checkout stage1` or `git checkout stage2` after cloning.
 
+**Recommended way to run it:** Docker. See [`Setup (Docker, recommended)`](#setup-docker-recommended): one command starts MySQL, Stage 1, and Stage 2, and one more runs all the tests. The setups without Docker are kept as alternatives: [`Stage 2 with run.sh`](#setup-stage-2-laravel-with-runsh) and [`Stage 1 with NGINX`](#setup-stage-1).
+
 ## Project Documents
 
 - [`Acceptance tests`](plan/acceptance.md): 74 executable tests for all 13 APIs, the seed data, and the test results.
@@ -69,7 +71,94 @@ CLAUDE.md         instructions for the Claude Code agent (see AI Assistance)
 .github/workflows/  hugo.yml: builds and publishes the documentation site
 ```
 
+## Setup (Docker, recommended)
+
+**This is the recommended way to run the project.** One command builds and starts everything, and one more runs every test against both stages. Nothing but Docker and the test tools is installed on your machine.
+
+Docker Compose runs MySQL, Stage 1, and Stage 2 together ([`docker-compose.yml`](docker-compose.yml)). Stage 1 is served by PHP's built-in server instead of NGINX, and both stages use one database. The database is kept in memory, so it starts empty each time and the tests load their own data.
+
+**Prerequisites:** Ubuntu in WSL (no PHP, MySQL server, or NGINX needed), with ports 3306, 8180, and 8181 free. If you have also used the setups without Docker (below) and their services are running, stop them first: `sudo systemctl stop mysql nginx php8.5-fpm`, and stop [`run.sh`](code/stage2/run.sh).
+
+**Steps:**
+
+1. Install Docker and the tools the test runner uses, and let your user run Docker without `sudo`:
+   ```bash
+   sudo apt update
+   sudo apt install docker.io docker-compose-v2 curl jq openssl mysql-client git -y
+   sudo usermod -aG docker $USER
+   ```
+   Close the terminal and run `wsl --shutdown` in Windows, then reopen it so the group change applies.
+
+2. Clone the repo (or use your existing clone, on `main`):
+   ```bash
+   mkdir -p ~/projects && cd ~/projects
+   git clone https://github.com/ritterpa/csc640
+   cd csc640
+   ```
+
+3. Build and start everything. This creates `.env` at the repository root with random passwords and secrets (git-ignored), builds the images, and waits until all three services are healthy. It is safe to rerun.
+   ```bash
+   ./code/docker/setup.sh
+   ```
+
+4. Run the acceptance tests against both stages:
+   ```bash
+   ./code/docker/test.sh
+   ```
+   Verify that each stage shows 74 passed and 0 failed. Add `--stage 1` or `--stage 2` to test one stage, and `--save` to save the results in [`code/results/`](code/results/).
+
+5. Open Stage 1's web pages at [`http://localhost:8180/`](http://localhost:8180/). Stage 2's API is at [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1).
+
+6. Stop the stack when done:
+   ```bash
+   docker compose down
+   ```
+
+## Setup (Stage 2: Laravel with run.sh)
+
+*The alternative to Docker for Stage 2.* It installs PHP, Composer, and MySQL on Ubuntu and runs Laravel directly, the way the ASE 230 Laravel module does. Use it if you can't use Docker, or to see each step that the Docker image automates.
+
+[`code/stage2/run.sh`](code/stage2/run.sh) creates a fresh Laravel project in `code/stage2/api/` (not committed), adds the JWT library, creates a least-privilege MySQL account, writes `.env`, copies the project's own files from [`code/stage2/src/`](code/stage2/src/) over it, and starts `php artisan serve` on port 8181. It is adapted from the ASE 230 script [`run1-5.sh`](https://github.com/nkuase/ase230/blob/main/module2/code/1_Laravel/5.%20Bearer%20Token%20APIs/run1-5.sh); its header explains what changed and why.
+
+**Prerequisites:** Ubuntu in WSL with MySQL and the database from [`Setup (Stage 1)`](#setup-stage-1) (steps 1–4, below), plus PHP 8.3 or later with the extensions Laravel needs, and Composer. Tested on Ubuntu 26.04, whose packages give PHP 8.5.
+
+**Steps:**
+
+1. Install PHP's extra extensions and Composer:
+   ```bash
+   sudo apt install composer unzip php-curl php-intl php-mbstring php-xml php-zip -y
+   ```
+
+2. Use the latest code (the Stage 1 steps check out the `stage1` tag):
+   ```bash
+   cd ~/projects/csc640
+   git checkout main
+   git pull
+   ```
+
+3. Make sure MySQL is running and the schema and test logins are current (safe to rerun):
+   ```bash
+   sudo service mysql start
+   sudo ./code/database/setup-database.sh --test-logins
+   ```
+
+4. Build, configure, and start Stage 2. The first run downloads Laravel and asks for `sudo` once, to create the MySQL account. The server stays in the foreground; stop it with Ctrl+C.
+   ```bash
+   ./code/stage2/run.sh
+   ```
+
+5. In a second terminal, run the acceptance tests:
+   ```bash
+   cd ~/projects/csc640
+   ./code/tests/acceptance.sh --stage 2
+   ```
+   Verify that all 74 tests passed and that 0 failed.
+
+The API is at [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1). Stage 1 can keep running on port 8180 at the same time.
+
 ## Setup (Stage 1)
+
+*The original Stage 1 setup without Docker*, with NGINX and PHP-FPM, as submitted for HW4 Part 2. [`Docker`](#setup-docker-recommended) (above) also runs Stage 1, using PHP's built-in server instead of NGINX.
 
 **Prerequisites:**
 - The setup instructions assume you have a fresh install of Ubuntu running in WSL. No other prerequisites are assumed.
@@ -117,87 +206,6 @@ CLAUDE.md         instructions for the Claude Code agent (see AI Assistance)
 
  7. Open the site in a browser at [`http://localhost:8180/`](http://localhost:8180/)
 
-## Setup (Stage 2: Laravel with run.sh)
-
-[`code/stage2/run.sh`](code/stage2/run.sh) creates a fresh Laravel project in `code/stage2/api/` (not committed), adds the JWT library, creates a least-privilege MySQL account, writes `.env`, copies the project's own files from [`code/stage2/src/`](code/stage2/src/) over it, and starts `php artisan serve` on port 8181. It is adapted from the ASE 230 script [`run1-5.sh`](https://github.com/nkuase/ase230/blob/main/module2/code/1_Laravel/5.%20Bearer%20Token%20APIs/run1-5.sh); its header explains what changed and why.
-
-**Prerequisites:** Ubuntu in WSL with MySQL and the database from the Stage 1 setup (steps 1–4 above), plus PHP 8.3 or later with the extensions Laravel needs, and Composer. Tested on Ubuntu 26.04, whose packages give PHP 8.5.
-
-**Steps:**
-
-1. Install PHP's extra extensions and Composer:
-   ```bash
-   sudo apt install composer unzip php-curl php-intl php-mbstring php-xml php-zip -y
-   ```
-
-2. Use the latest code (the Stage 1 steps check out the `stage1` tag):
-   ```bash
-   cd ~/projects/csc640
-   git checkout main
-   git pull
-   ```
-
-3. Make sure MySQL is running and the schema and test logins are current (safe to rerun):
-   ```bash
-   sudo service mysql start
-   sudo ./code/database/setup-database.sh --test-logins
-   ```
-
-4. Build, configure, and start Stage 2. The first run downloads Laravel and asks for `sudo` once, to create the MySQL account. The server stays in the foreground; stop it with Ctrl+C.
-   ```bash
-   ./code/stage2/run.sh
-   ```
-
-5. In a second terminal, run the acceptance tests:
-   ```bash
-   cd ~/projects/csc640
-   ./code/tests/acceptance.sh --stage 2
-   ```
-   Verify that all 74 tests passed and that 0 failed.
-
-The API is at [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1). Stage 1 can keep running on port 8180 at the same time.
-
-## Setup (Docker: both stages)
-
-Docker Compose runs MySQL, Stage 1, and Stage 2 together ([`docker-compose.yml`](docker-compose.yml)). Stage 1 is served by PHP's built-in server instead of NGINX, and both stages use one database. The database is kept in memory, so it starts empty each time and the tests load their own data.
-
-**Prerequisites:** Ubuntu in WSL (no PHP, MySQL server, or NGINX needed), with ports 3306, 8180, and 8181 free. If the local services from the setups above are running, stop them first: `sudo systemctl stop mysql nginx php8.5-fpm`, and stop [`run.sh`](code/stage2/run.sh).
-
-**Steps:**
-
-1. Install Docker and the tools the test runner uses, and let your user run Docker without `sudo`:
-   ```bash
-   sudo apt update
-   sudo apt install docker.io docker-compose-v2 curl jq openssl mysql-client git -y
-   sudo usermod -aG docker $USER
-   ```
-   Close the terminal and run `wsl --shutdown` in Windows, then reopen it so the group change applies.
-
-2. Clone the repo (or use your existing clone, on `main`):
-   ```bash
-   mkdir -p ~/projects && cd ~/projects
-   git clone https://github.com/ritterpa/csc640
-   cd csc640
-   ```
-
-3. Build and start everything. This creates `.env` at the repository root with random passwords and secrets (git-ignored), builds the images, and waits until all three services are healthy. It is safe to rerun.
-   ```bash
-   ./code/docker/setup.sh
-   ```
-
-4. Run the acceptance tests against both stages:
-   ```bash
-   ./code/docker/test.sh
-   ```
-   Verify that each stage shows 74 passed and 0 failed. Add `--stage 1` or `--stage 2` to test one stage, and `--save` to save the results in [`code/results/`](code/results/).
-
-5. Open Stage 1's web pages at [`http://localhost:8180/`](http://localhost:8180/). Stage 2's API is at [`http://localhost:8181/api/v1`](http://localhost:8181/api/v1).
-
-6. Stop the stack when done:
-   ```bash
-   docker compose down
-   ```
-
 ## Web Pages
 
 Open the server's address in a browser (for example [`http://localhost:8180/`](http://localhost:8180/)) and sign in with an API account. The pages call the same REST API as the tests:
@@ -215,9 +223,9 @@ The pages are plain HTML, CSS, and JavaScript in [`code/stage1/public`](code/sta
 The same 74 tests run against both stages. The runner resets the database to known seed data, logs in as the seeded test users, and exits nonzero if any test fails.
 
 ```bash
-./code/tests/acceptance.sh | tee code/results/stage1-$(date +%F).txt              # Stage 1 (default)
-./code/tests/acceptance.sh --stage 2 | tee code/results/stage2-$(date +%F).txt    # Stage 2 (Laravel, started by run.sh)
-./code/docker/test.sh --save                                                      # both stages in Docker, plus the Stage 2 unit tests
+./code/docker/test.sh --save                                                      # recommended: both stages in Docker, plus the Stage 2 unit tests
+./code/tests/acceptance.sh --stage 2 | tee code/results/stage2-$(date +%F).txt    # without Docker: Stage 2 (Laravel, started by run.sh)
+./code/tests/acceptance.sh | tee code/results/stage1-$(date +%F).txt              # without Docker: Stage 1 (default stage, NGINX)
 ```
 
 Each stage's settings (API address, `.env` file, database command) are at the top of [`code/tests/acceptance.sh`](code/tests/acceptance.sh); [`code/docker/test.sh`](code/docker/test.sh) runs the same script against the containers. The output starts by naming the stage and code version tested.

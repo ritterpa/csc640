@@ -7,7 +7,7 @@ The acceptance tests in [`code/tests/acceptance.sh`](https://github.com/ritterpa
 
 Before testing, the runner resets the database to the seed data in [`code/tests/seed.sql`](https://github.com/ritterpa/csc640/blob/main/code/tests/seed.sql), so use a development database. It exits with code 0 when every test passes, 1 when any test fails, and 2 when a setup problem (such as MySQL not running) stops the run.
 
-## Docker
+## Docker (recommended)
 
 ```bash
 ./code/docker/test.sh                # both stages

@@ -16,7 +16,7 @@ The same API is built twice, and both builds pass the same 74 acceptance tests u
 | | Stage 1 | Stage 2 |
 |---|---|---|
 | Technology | Raw PHP, PDO, and stored procedures | Laravel 13 and Eloquent (no raw SQL) |
-| Served by | NGINX and PHP-FPM, or PHP's built-in server in Docker | `php artisan serve`, started by [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh) or in Docker |
+| Served by | PHP's built-in server in Docker (recommended), or NGINX and PHP-FPM | `php artisan serve` in Docker (recommended), or started by [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh) |
 | Base URL | `http://localhost:8180` | `http://localhost:8181` |
 | Code | [`code/stage1`](https://github.com/ritterpa/csc640/tree/main/code/stage1) (tag [`stage1`](https://github.com/ritterpa/csc640/tree/stage1)) | [`code/stage2`](https://github.com/ritterpa/csc640/tree/main/code/stage2) |
 
@@ -30,7 +30,7 @@ This tutorial is adapted from the [`Stage 1 tutorial`](https://github.com/ritter
 
 ### Set it up
 
-[`Setup`](setup) starts Stage 2 with [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh), or both stages with Docker.
+[`Setup`](setup) starts both stages with Docker (recommended), or Stage 2 alone with [`run.sh`](https://github.com/ritterpa/csc640/blob/main/code/stage2/run.sh).
 
 ### Run the tests
 
