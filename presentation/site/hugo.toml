@@ -28,21 +28,27 @@ enableRobotsTXT = true
   pageRef = "/docs/api"
   weight = 2
 
+# HW5: the Quality Software report, a section of this same site (content/quality).
+[[menu.main]]
+  name = "Quality Software"
+  pageRef = "/quality"
+  weight = 3
+
 [[menu.main]]
   name = "Search"
-  weight = 3
+  weight = 4
   [menu.main.params]
     type = "search"
 
 [[menu.main]]
   name = "GitHub"
   url = "https://github.com/ritterpa/csc640"
-  weight = 4
+  weight = 5
   [menu.main.params]
     icon = "github"
 
 [params]
-  description = "Tutorial and reference for the InfraLogging REST API, built twice: raw PHP (Stage 1) and Laravel (Stage 2)."
+  description = "Tutorial and reference for the InfraLogging REST API, built twice: raw PHP (Stage 1) and Laravel (Stage 2), and a report on building quality software with it as the evidence."
 
   [params.navbar]
     displayTitle = true

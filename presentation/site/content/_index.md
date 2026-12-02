@@ -37,4 +37,9 @@ layout: hextra-home
     subtitle="74 executable acceptance tests check status codes and content against Stage 1 and Stage 2 alike."
     link="docs/testing"
   >}}
+  {{< hextra/feature-card
+    title="Building quality software"
+    subtitle="For new team members: what quality means, how process, design, and automation manage complexity, and the evidence from this project."
+    link="quality"
+  >}}
 {{< /hextra/feature-grid >}}
