@@ -18,7 +18,7 @@ Each project did the same work twice at different levels of abstraction, which s
 The course defines a High-Quality Software Product as one that "consistently meets user expectations while balancing quality attributes such as reliability, security, maintainability, and efficiency throughout its lifecycle", delivered on time and within budget ([`csc640_story_telling.pdf`](https://github.com/nkuase/csc640/blob/main/pdf/1%20High%20Quality%20Software/1%20%20csc640_story_telling.pdf), p. 25).
 
 <!-- My take: draft. Revise in my own words. -->
-My short version: **quality software does what was agreed, keeps doing it, and can be changed without fear.** The first part needs a written agreement on what "done" means. The second needs evidence, not confidence. The third is what separates software that lasts from software that gets rewritten. In both projects, the part that made the second build trustworthy was not the new tool. It was that the expected behavior was written down and checked automatically before and after every change.
+My short version: **quality software does what was agreed, keeps doing it, and can be changed without fear.** The first part needs a written agreement on what "done" means. The second needs evidence, not confidence. The third is what separates software that lasts from software that gets rewritten. In the HW4 project, the part that made the second build trustworthy was not the new tool. It was that the expected behavior was written down and checked automatically before and after every change.
 
 ## The one idea behind every page
 

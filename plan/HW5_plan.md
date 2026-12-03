@@ -39,7 +39,7 @@ The course frames HW5 as "specify, measure, verify quality" ([`csc640_story_tell
 
 1. **What:** This plan; the HW5 files moved into [`plan/`](.); the "Quality Software" menu item and section on the Hugo site; the section's landing page (my definition of quality software and a reading path) and the quality attributes page.
 2. **When (Plan):** Dec 2, 2026
-3. **When (Actual):**
+3. **When (Actual):** Dec 2, 2026
 4. **Comment:**
 
 ---
