@@ -57,7 +57,7 @@ The course frames HW5 as "specify, measure, verify quality" ([`csc640_story_tell
 
 1. **What:** Report pages on design (layering, order of checks, least privilege, the SOLID review), testing and automation (one suite for two stages, unit tests, Docker, the `{}` bug), and the evidence table with all limitations in one place.
 2. **When (Plan):** Dec 5, 2026
-3. **When (Actual):**
+3. **When (Actual):** Dec 3, 2026
 4. **Comment:**
 
 ---

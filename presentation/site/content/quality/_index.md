@@ -29,8 +29,8 @@ Software engineering is "managing complexity to deliver useful, maintainable sof
 | Specify quality early | What "good" means, agreed before building | [Quality attributes](attributes) |
 | Learn early | Unknowns found while they are still cheap | [Process](process) |
 | Process | Complexity over time | [Process](process) |
-| Design | Complexity in structure | Design (coming) |
-| Automation | Repetitive work, done by machines | [Languages and frameworks](languages); Testing and automation (coming) |
+| Design | Complexity in structure | [Design](design) |
+| Automation | Repetitive work, done by machines | [Languages and frameworks](languages); [Testing and automation](testing-automation) |
 
 [Complexity](complexity) explains the enemy itself, and why a better tool removes only part of it.
 
@@ -57,7 +57,11 @@ Every page has the same four parts, so you can skip to the one you need:
 
 ### Then see how it is built
 
-[Languages and frameworks](languages) shows what TypeScript, React, and Laravel took over and what they cost. [Process](process) shows how a contract written first, small milestones, and recorded plan changes kept two rebuilds safe. Pages on design and on testing and automation follow by Dec 5, 2026.
+[Languages and frameworks](languages) shows what TypeScript, React, and Laravel took over and what they cost. [Process](process) shows how a contract written first, small milestones, and recorded plan changes kept two rebuilds safe. [Design](design) traces one change through the code to show what good structure limits. [Testing and automation](testing-automation) shows what one test suite for two stages proved, and the bug it missed.
+
+### Then check the evidence
+
+[Evidence and limitations](evidence) puts every claim next to the link that proves it, and lists everything the evidence does not show.
 
 {{% /steps %}}
 
