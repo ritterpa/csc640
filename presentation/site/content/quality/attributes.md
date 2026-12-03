@@ -33,5 +33,5 @@ The table shows, for each attribute, why it mattered, how it was specified, and 
 
 ## My take
 
-<!-- My take: draft. Revise in my own words. -->
-Before this course I would have described quality as "code that is easy to extend and maintain". Writing the table above changed that: the useful question is *how do you know?* For correctness and security I can point to a test that would fail if the attribute broke. For performance I cannot, so I should not claim it. When you join a project, ask which attributes the team actually measures; the ones nobody measures are where the surprises will come from.
+
+Before this course I would have described quality as "code that is easy to extend and maintain". Writing the table above changed that: the useful question is *what evidence do you have?* For correctness and security I can point to a test that would fail if the attribute broke. For performance I cannot, so I should not claim it. When you join a project, ask which attributes the team actually measures; the ones nobody measures are where the surprises will come from.

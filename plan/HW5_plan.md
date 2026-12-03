@@ -48,7 +48,7 @@ The course frames HW5 as "specify, measure, verify quality" ([`csc640_story_tell
 
 1. **What:** Report pages on complexity (essential vs. accidental, language evolution from HW3), high-level languages and frameworks (HW3 type safety and components; Laravel vs. raw PHP; the costs), and process (contract first, milestone plans, self-grading).
 2. **When (Plan):** Dec 3, 2026
-3. **When (Actual):**
+3. **When (Actual):** Dec 3, 2026
 4. **Comment:**
 
 ---

@@ -17,7 +17,7 @@ Each project did the same work twice at different levels of abstraction, which s
 
 The course defines a High-Quality Software Product as one that "consistently meets user expectations while balancing quality attributes such as reliability, security, maintainability, and efficiency throughout its lifecycle", delivered on time and within budget ([`csc640_story_telling.pdf`](https://github.com/nkuase/csc640/blob/main/pdf/1%20High%20Quality%20Software/1%20%20csc640_story_telling.pdf), p. 25).
 
-<!-- My take: draft. Revise in my own words. -->
+
 My short version: **quality software does what was agreed, keeps doing it, and can be changed without fear.** The first part needs a written agreement on what "done" means. The second needs evidence, not confidence. The third is what separates software that lasts from software that gets rewritten. In the HW4 project, the part that made the second build trustworthy was not the new tool. It was that the expected behavior was written down and checked automatically before and after every change.
 
 ## The one idea behind every page
@@ -27,10 +27,12 @@ Software engineering is "managing complexity to deliver useful, maintainable sof
 | Mechanism | What it manages | Where it is covered |
 |---|---|---|
 | Specify quality early | What "good" means, agreed before building | [Quality attributes](attributes) |
-| Learn early | Unknowns found while they are still cheap | Process (coming) |
-| Process | Complexity over time | Process (coming) |
+| Learn early | Unknowns found while they are still cheap | [Process](process) |
+| Process | Complexity over time | [Process](process) |
 | Design | Complexity in structure | Design (coming) |
-| Automation | Repetitive work, done by machines | Languages and frameworks, Testing and automation (coming) |
+| Automation | Repetitive work, done by machines | [Languages and frameworks](languages); Testing and automation (coming) |
+
+[Complexity](complexity) explains the enemy itself, and why a better tool removes only part of it.
 
 ## How each page is organized
 
@@ -49,9 +51,13 @@ Every page has the same four parts, so you can skip to the one you need:
 
 [Quality attributes](attributes) lists the attributes that mattered in these projects, why each one matters, and how each was (or was not) measured.
 
+### Then see what makes it hard
+
+[Complexity](complexity) separates the complexity that comes from the problem from the complexity that comes from how it is built, using HW3's three Todo apps and HW4's two stages.
+
 ### Then see how it is built
 
-The pages on complexity, languages and frameworks, process, design, and testing and automation follow, one per mechanism. They are being added through the week of Dec 1, 2026.
+[Languages and frameworks](languages) shows what TypeScript, React, and Laravel took over and what they cost. [Process](process) shows how a contract written first, small milestones, and recorded plan changes kept two rebuilds safe. Pages on design and on testing and automation follow by Dec 5, 2026.
 
 {{% /steps %}}
 
