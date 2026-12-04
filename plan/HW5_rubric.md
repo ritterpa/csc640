@@ -87,5 +87,5 @@ The instructor confirms scores after the review window.
 
 ## Submission
 
-- [ ] Submit this rubric on **Canvas HW5** with the GitHub Pages report, GitHub presentation, and HW4 comparison links filled in.
-- [ ] I will submit `peer-review.md` on **Canvas HW5 Peer Review** by the Canvas peer-review deadline.
+- [x] Submit this rubric on **Canvas HW5** with the GitHub Pages report, GitHub presentation, and HW4 comparison links filled in.
+- [x] I will submit `peer-review.md` on **Canvas HW5 Peer Review** by the Canvas peer-review deadline.
