@@ -344,6 +344,8 @@ Every claim in the report links to evidence like this.
 7. **When you fix a bug, add the test that would have caught it.** A bug isn't fixed until you have evidence of the fact.
 8. **Put a real date on every plan,** and record what changed and why. Accurate estimation is crucial to meeting deadlines, and is also one of the hardest skills to master.
 
+<p class="ref">Report: <a href="https://ritterpa.github.io/csc640/quality/checklist/">Checklist</a></p>
+
 ---
 
 <!-- _class: dense -->
@@ -352,10 +354,10 @@ Every claim in the report links to evidence like this.
 
 **Course material** (`nkuase/csc640`, cited by PDF page):
 - [`csc640_talk.pdf`](https://github.com/nkuase/csc640/blob/main/pdf/1%20High%20Quality%20Software/0%20%20csc640_talk.pdf), [`csc640_story_telling.pdf`](https://github.com/nkuase/csc640/blob/main/pdf/1%20High%20Quality%20Software/1%20%20csc640_story_telling.pdf), [`csc640_assignments.pdf`](https://github.com/nkuase/csc640/blob/main/pdf/1%20High%20Quality%20Software/2%20csc640_assignments.pdf), [`todo-app.pdf`](https://github.com/nkuase/csc640/blob/main/pdf/2%20High%20level%20languages%20-%20Todo%20app/todo-app.pdf)
-- ASE 420 ([`nkuase/ase420`](https://github.com/nkuase/ase420)) and ASE 230 ([`nkuase/ase230`](https://github.com/nkuase/ase230)) for SOLID, testing, and Laravel
+- ASE 230 ([`nkuase/ase230`](https://github.com/nkuase/ase230)): the basis for HW4's PHP, Laravel, Docker, and Hugo work
 
 **Other sources:** F. Brooks, "No Silver Bullet" (1986); ISO/IEC 25010 quality model; D. Parnas, information hiding (1972), as cited in the course.
 
-**AI assistance:** Claude Code (Anthropic) helped draft the report pages and these slides, check numbers and links against the repositories, and, in HW4, analyze the code against SOLID and write the fixes I chose. I chose the structure, decided what to fix and what to leave, and revised the "My take" sections in my own words. Details: README, "AI Assistance" ([`ritterpa/csc640`](https://github.com/ritterpa/csc640#ai-assistance)).
+**AI assistance:** Claude Code (Anthropic) helped draft the report pages and these slides, check numbers and links against the repositories, and, in HW4, analyze the code against SOLID and write the fixes I chose. I chose the structure and decided what to fix and what to leave. Details: [Sources and AI assistance](https://ritterpa.github.io/csc640/quality/sources/) and the README's [AI Assistance](https://github.com/ritterpa/csc640#ai-assistance).
 
 **Full report:** [`ritterpa.github.io/csc640/quality/`](https://ritterpa.github.io/csc640/quality/)

@@ -75,7 +75,7 @@ The course frames HW5 as "specify, measure, verify quality" ([`csc640_story_tell
 
 1. **What:** The checklist for a new team member, sources and AI assistance; a final review of every "My take" in my own words; the rubric's Author's Links; the README and CLAUDE.md updated; every link checked.
 2. **When (Plan):** Dec 7, 2026
-3. **When (Actual):**
+3. **When (Actual):** Dec 4, 2026
 4. **Comment:**
 
 ---

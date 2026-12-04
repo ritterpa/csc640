@@ -43,6 +43,10 @@ Every milestone was written down with a planned date before the work started, an
 | Stage 2, M3: Docker | Dec 5 | Nov 27 |
 | Stage 2, M4: Hugo site, comparison, tag | Dec 8 | Nov 29 |
 | HW5, M1: this section and the quality attributes page | Dec 2 | Dec 2 |
+| HW5, M2: complexity, languages, process | Dec 3 | Dec 3 |
+| HW5, M3: design, testing, evidence | Dec 5 | Dec 3 |
+| HW5, M4: the presentation | Dec 6 | Dec 4 |
+| HW5, M5: checklist, sources, final review | Dec 7 | Dec 4 |
 
 **Small first milestones found the unknowns early.** Stage 2's first milestone covered only login and four read endpoints (E00–E04), and that is where both of Stage 2's surprises came up:
 

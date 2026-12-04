@@ -11,6 +11,8 @@ CSC 640 course project: a REST API (JSON, JWT bearer tokens) over an existing My
 
 The full API contract (fields, status codes, error format) is `plan/acceptance.md`; the README has the endpoint table.
 
+**HW5** (Quality Software documentation, plan in `plan/HW5_plan.md`) is the `quality` section of the Hugo site (`presentation/site/content/quality/`, published at `/csc640/quality/`) plus the Marp deck `presentation/quality-software.md`, whose PDF the user exports with the VS Code Marp extension. Every page has four parts: the idea (course PDFs cited by PDF page), the HW3/HW4 evidence, tradeoffs and limitations, and "My take" (the user's own words; mark any new draft with `<!-- My take: draft. Revise in my own words. -->`). Relative links from a page use `../sibling/`; every number must match the repo.
+
 ## Environment
 
 - **Development:** VS Code on Windows, in this checkout (`C:\Users\paul\Documents\GitHub\csc640`). PHP is not on the Windows PATH.

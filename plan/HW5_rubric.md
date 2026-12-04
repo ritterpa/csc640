@@ -21,12 +21,12 @@ HW5 is your Quality Software documentation for future team members: a Hugo repor
 
 ## Author's Links
 
-- Author/name:
-- Report (GitHub Pages link, built with Hugo or an approved equivalent):
-- Presentation (GitHub link to the Marp source and PDF):
-- HW3/HW4 evidence links:
-- HW4 comparison link:
-- Revision history links:
+- Author/name: Paul Ritter
+- Report (GitHub Pages link, built with Hugo or an approved equivalent): [`ritterpa.github.io/csc640/quality/`](https://ritterpa.github.io/csc640/quality/) (Hugo source: [`presentation/site/content/quality`](https://github.com/ritterpa/csc640/tree/main/presentation/site/content/quality))
+- Presentation (GitHub link to the Marp source and PDF): [`quality-software.md`](https://github.com/ritterpa/csc640/blob/main/presentation/quality-software.md), [`quality-software.pdf`](https://github.com/ritterpa/csc640/blob/main/presentation/quality-software.pdf)
+- HW3/HW4 evidence links: [Evidence and limitations](https://ritterpa.github.io/csc640/quality/evidence/) (every claim with its link); HW3: [`ritterpa/640hw3`](https://github.com/ritterpa/640hw3); HW4: [`acceptance.md`](https://github.com/ritterpa/csc640/blob/main/plan/acceptance.md) (criteria), [`code/results/`](https://github.com/ritterpa/csc640/tree/main/code/results) (test results), [`stage2_evaluation.md`](https://github.com/ritterpa/csc640/blob/main/plan/stage2_evaluation.md) (SOLID review)
+- HW4 comparison link: [`presentation/comparison.md`](https://github.com/ritterpa/csc640/blob/main/presentation/comparison.md)
+- Revision history links: [`HW5_plan.md`](https://github.com/ritterpa/csc640/blob/main/plan/HW5_plan.md) (milestones with planned and actual dates); commits for the [report](https://github.com/ritterpa/csc640/commits/main/presentation/site/content/quality), the [presentation](https://github.com/ritterpa/csc640/commits/main/presentation/quality-software.md), and the [plan](https://github.com/ritterpa/csc640/commits/main/plan/HW5_plan.md)
 
 ---
 

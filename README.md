@@ -27,6 +27,7 @@ The project is built in two stages that pass the same acceptance tests:
 - [`Saved test results`](code/results/): output of each acceptance test run, including the milestone re-runs.
 - [`Database schema`](code/database/Deploy-InfraLogging.mysql.sql): tables, indexes, stored procedures, and the API login table.
 - [`Documentation site`](https://ritterpa.github.io/csc640/): the Stage 2 tutorial (Hugo, Hextra theme), built from [`presentation/site/`](presentation/site/) and published to GitHub Pages by [`.github/workflows/hugo.yml`](.github/workflows/hugo.yml) on every push.
+- **HW5, Quality Software:** the [`report`](https://ritterpa.github.io/csc640/quality/) (a section of the documentation site, source in [`presentation/site/content/quality/`](presentation/site/content/quality/)), the [`presentation`](presentation/quality-software.md) ([`PDF`](presentation/quality-software.pdf)), the [`plan`](plan/HW5_plan.md) with planned and actual dates, and the [`rubric`](plan/HW5_rubric.md).
 - [`Canvas progress page`](https://nku.instructure.com/courses/92884/pages/individual-project-progress-page-of-paul-ritter-in-csc640) (requires NKU Canvas login).
 
 ## APIs
@@ -363,5 +364,17 @@ Claude Code did the following in Stage 2:
 - Making Docker the clearly recommended way to run the project, in this README and the tutorial site ([`9b2602b`](https://github.com/ritterpa/csc640/commit/9b2602b)).
 - Finding why [`setup.sh`](code/docker/setup.sh) gave "permission denied" in a fresh Ubuntu clone (it and [`test.sh`](code/docker/test.sh) were committed without the executable bit, which WSL's `/mnt/c` hides) and fixing it ([`a795145`](https://github.com/ritterpa/csc640/commit/a795145)).
 - Serving the [web pages](#web-pages) from Stage 2 as well: [`routes/web.php`](code/stage2/src/routes/web.php) serves `index.html` at `/`, and [`run.sh`](code/stage2/run.sh) and the Docker [`entrypoint.sh`](code/docker/app/entrypoint.sh) copy the pages from [`code/stage1/public`](code/stage1/public) at startup ([`4ace33a`](https://github.com/ritterpa/csc640/commit/4ace33a)).
+
+### HW5: Quality Software documentation
+
+Claude Code worked the same way for HW5:
+
+- Planning the deliverables and milestones in [`plan/HW5_plan.md`](plan/HW5_plan.md).
+- Reading the CSC 640 course PDFs and finding the page for each idea the report cites.
+- Drafting the report pages in [`presentation/site/content/quality/`](presentation/site/content/quality/), and the Marp [`presentation`](presentation/quality-software.md).
+- Checking every number, commit, and date against this repository, the HW3 repository, and the saved test results, and checking that every link works.
+- Filling in the Author's Links in [`plan/HW5_rubric.md`](plan/HW5_rubric.md).
+
+I chose the structure and reviewed every page and slide. The report's [Sources and AI assistance](https://ritterpa.github.io/csc640/quality/sources/) page has the details.
 
 I reviewed all AI-generated material and am responsible for it, and I can explain how the code and tests work.

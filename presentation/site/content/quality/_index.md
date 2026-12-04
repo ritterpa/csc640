@@ -63,6 +63,12 @@ Every page has the same four parts, so you can skip to the one you need:
 
 [Evidence and limitations](evidence) puts every claim next to the link that proves it, and lists everything the evidence does not show.
 
+### Then keep the checklist
+
+[Checklist](checklist) is the short version: eight things to do in your first weeks on a project, each linked to the page behind it.
+
 {{% /steps %}}
+
+[Sources and AI assistance](sources) lists the course material by file and page, and what AI did and did not write. There is also a [presentation](https://github.com/ritterpa/csc640/blob/main/presentation/quality-software.md) of this report ([PDF](https://github.com/ritterpa/csc640/blob/main/presentation/quality-software.pdf)).
 
 The [Stage 1 vs. Stage 2 comparison](https://github.com/ritterpa/csc640/blob/main/presentation/comparison.md) from HW4 sums up what Laravel and Docker automated and what they cost. This report links to it instead of repeating it.
