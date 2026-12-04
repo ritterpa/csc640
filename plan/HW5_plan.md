@@ -66,8 +66,8 @@ The course frames HW5 as "specify, measure, verify quality" ([`csc640_story_tell
 
 1. **What:** The Marp presentation for team members, [`presentation/quality-software.md`](../presentation/quality-software.md), and its PDF.
 2. **When (Plan):** Dec 6, 2026
-3. **When (Actual):**
-4. **Comment:**
+3. **When (Actual):** Dec 4, 2026
+4. **Comment:** PDF: [`presentation/quality-software.pdf`](../presentation/quality-software.pdf), exported with the VS Code Marp extension.
 
 ---
 
